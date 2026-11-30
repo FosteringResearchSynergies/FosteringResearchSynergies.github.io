@@ -201,7 +201,7 @@
   # Rooms and their thanks: from the organizer (30 November 2026): room D on 16 December, room K10 on 17 and 18
   # December, both in the Economics campus at Via J. F. Kennedy 6, made available by the Department of Economics
   # and Management and by the PhD programme in Advanced Research in Economics and Management. Names and links
-  # as on the department and university websites (sea.unipr.it/en, unipr.it/en/node/107468).
+  # as on the department and university websites (sea.unipr.it/en, corsi.unipr.it/en/scheda/phd-arem).
   dates:
     start: "2026-12-16"
     end: "2026-12-18"
@@ -217,7 +217,7 @@
     - title: "Rooms"
       text: "Wednesday 16 December: Room D. Thursday 17 and Friday 18 December: Room K10. Both rooms are in the Economics campus of the University of Parma, Via J. F. Kennedy 6, Parma."
     - title: "Thanks"
-      text: "The rooms are kindly provided by the [Department of Economics and Management](https://sea.unipr.it/en) and by the [PhD programme in Advanced Research in Economics and Management](https://www.unipr.it/en/node/107468) of the University of Parma. We warmly thank them."
+      text: "The rooms are kindly provided by the [Department of Economics and Management](https://sea.unipr.it/en) and by the [PhD programme in Advanced Research in Economics and Management](https://corsi.unipr.it/en/scheda/phd-arem) of the University of Parma. We warmly thank them."
     - title: "Participation"
       text: "The workshop is for PhD students and early postdocs in complex systems. Spots are limited and participation is confirmed on a first-come, first-served basis: the earlier you fill out the form, the better your chances. Others are placed on a waiting list."
     - title: "Meals"
