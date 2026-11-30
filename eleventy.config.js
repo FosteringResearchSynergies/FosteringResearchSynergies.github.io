@@ -83,6 +83,14 @@ export default function (eleventyConfig) {
     // {{ page.url | canonical(site.url) }}
     eleventyConfig.addFilter("canonical", (url, base) => base + String(url).replace(/index\.html$/, ""));
 
+    // Plain text of a data file with links written as [text](https://...): escapes the text, then turns
+    // each such pair into a link. Nothing else is interpreted. {{ point.text | inlineLinks | safe }}
+    const escapeHtml = (text) => String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    eleventyConfig.addFilter("inlineLinks", (text) =>
+        escapeHtml(text).replace(/\[([^\]]+)\]\((https:\/\/[^\s()]+)\)/g, '<a href="$2">$1</a>'),
+    );
+
     // scripts/preview.sh prints the URL before the server starts: the port must be the one asked for.
     eleventyConfig.setServerOptions({ portReassignmentRetryCount: 0 });
 }
