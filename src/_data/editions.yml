@@ -193,18 +193,26 @@
   # Dates given by the organizer on 22 October 2026. Host, summary, practical info and the form: the team's
   # call for interest to participants "FRS@Parma, December 16-18, 2026 - Call for interest (special edition!)"
   # (from the team, 9 November 2026), shortened. Host, venue and the open call: from the team (10 November 2026).
+  # Rooms and their thanks: from the organizer (30 November 2026): room D on 16 December, room K10 on 17 and 18
+  # December, both in the Economics campus at Via J. F. Kennedy 6, made available by the Department of Economics
+  # and Management and by the PhD programme in Advanced Research in Economics and Management. Names and links
+  # as on the department and university websites (sea.unipr.it/en, unipr.it/en/node/107468).
   dates:
     start: "2026-12-16"
     end: "2026-12-18"
   host: "University of Parma"
   venue:
     name: "University of Parma and Il Pedale Veloce"
-    address: null
+    address: "Economics campus, Via J. F. Kennedy 6, Parma"
   participants: null
   summary: "A special edition, hosted by the University of Parma in collaboration with Il Pedale Veloce, ARCI circle of Parma. Besides meeting each other, we will hold a founding moment for something new: a more structured FRS entity, horizontal and cooperative. The details are still being worked out, in full fostering spirit."
   program: "2026-parma"
   institutions: ["unipr"]
   info:
+    - title: "Rooms"
+      text: "Wednesday 16 December: Room D. Thursday 17 and Friday 18 December: Room K10. Both rooms are in the Economics campus of the University of Parma, Via J. F. Kennedy 6, Parma."
+    - title: "Thanks"
+      text: "The rooms are kindly provided by the [Department of Economics and Management](https://sea.unipr.it/en) and by the [PhD programme in Advanced Research in Economics and Management](https://www.unipr.it/en/node/107468) of the University of Parma. We warmly thank them."
     - title: "Participation"
       text: "The workshop is for PhD students and early postdocs in complex systems. Spots are limited and participation is confirmed on a first-come, first-served basis: the earlier you fill out the form, the better your chances. Others are placed on a waiting list."
     - title: "Meals"
@@ -251,7 +259,7 @@
 #   #   state: upcoming           # upcoming | open | closed
 #   info: []                      # practical info, points written by the team; [] = no section
 #   # - title: null               # e.g. Meals
-#   #   text: null                # one paragraph
+#   #   text: null                # one paragraph; a link as [text](https://...)
 #   links:                        # real URLs only: without a URL there is no button
 #     call: null
 #     registration: null
