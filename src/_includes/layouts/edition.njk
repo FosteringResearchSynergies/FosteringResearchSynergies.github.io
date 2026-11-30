@@ -156,7 +156,7 @@ eleventyComputed:
                 {%- for point in info %}
                 <li class="point">
                     <h3 class="point-title">{{ point.title }}</h3>
-                    <p class="point-text">{{ point.text }}</p>
+                    <p class="point-text">{{ point.text | inlineLinks | safe }}</p>
                 </li>
                 {%- endfor %}
             </ul>
