@@ -15,6 +15,10 @@ mailing_list: "https://groups.google.com/g/fostering-research-synergies"
 contact_form: "https://forms.gle/hJ4jh3j4fBVTPQsS6"
 # Canonical address of the site, without the final slash (docs/ROADMAP.md, D3).
 url: "https://fosteringresearchsynergies.github.io"
+# Google Search Console: verification token of the URL-prefix property https://fosteringresearchsynergies.github.io/,
+# added on 2 December 2026 at the organizer's request. head.njk prints it as a meta tag on the home only.
+# Keep it: without it the property is no longer verified.
+google_site_verification: "74Z2BQE-qwCtRU1dXSkZNL1fh5WZ4Qb1Bv63IcUyWEs"
 # The institutions of the organizers (CLAUDE.md), with their official logos: CSH and IMT as the SVG files of
 # their websites, CREF as the PNG of its website (no SVG published), downloaded on 5 November 2026 at the
 # organizer's request. Shown by the include institutions.njk (all of them on the home; on an edition page
