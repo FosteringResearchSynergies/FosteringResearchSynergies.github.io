@@ -146,6 +146,15 @@
     font-style: italic;
 }
 
+/* Link to the full report (report_file), after the paragraphs: format and size in the secondary colour */
+.edition-report > .edition-report-file {
+    margin-top: var(--space-6);
+}
+
+.edition-report-file-meta {
+    color: var(--color-ink-2);
+}
+
 /* Key dates (milestones): one row per date, a filet between rows; from 48rem date, label and state on one
    line, the dates in a column as the times of the program (program.css). An open milestone has its state
    in the accent, a closed one is set in the secondary colour.

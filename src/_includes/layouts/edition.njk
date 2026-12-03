@@ -16,8 +16,8 @@ eleventyComputed:
     band of the home. Shown when there are data: host, venue and participants in the head; the key
     dates (milestones), with their state set by hand; the program ("Program TBA" for the next edition until it exists);
     the practical info (info), points written by the team; the final report, paragraphs written by
-    the team; the photos, in src/_data/photos/; the funding band, which carries the
-    funder's wording and logos unchanged. The next edition stands on the blue field, past ones on paper. -#}
+    the team, with a link to the full report (report_file, a PDF) when there is one; the photos, in
+    src/_data/photos/; the funding band, which carries the funder's wording and logos unchanged. The next edition stands on the blue field, past ones on paper. -#}
 {%- from "placeholder.njk" import placeholder -%}
 {%- from "section-head.njk" import sectionHead -%}
 {%- from "program.njk" import programDays -%}
@@ -179,6 +179,9 @@ eleventyComputed:
                 <p class="edition-report-closing"{% if edition.report_closing.lang %} lang="{{ edition.report_closing.lang }}"{% endif %}>
                     {%- for line in edition.report_closing.lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor -%}
                 </p>
+                {%- endif %}
+                {%- if edition.report_file %}
+                <p class="edition-report-file"><a href="{{ edition.report_file.url }}" type="application/pdf">Read the full report</a> <span class="edition-report-file-meta">(PDF{% if edition.report_file.size %}, {{ edition.report_file.size }}{% endif %})</span></p>
                 {%- endif %}
             </div>
         </div>
