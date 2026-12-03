@@ -44,6 +44,11 @@
       - "Se questo workshop avrà portato a qualcosa"
       - "nessuno può dirlo,"
       - "Ai Fostering l'ardua sentenza (cit.)"
+  # The full final report as the organizers wrote it ("Report IMT-CREF Workshop.pdf", 3 pages, from the
+  # organizer on 3 December 2026).
+  report_file:
+    url: "/assets/documents/frs-2023-lucca-report.pdf"
+    size: "541 KB"
   photos: null
   milestones: []
   links:
@@ -252,7 +257,11 @@
 #   # report_closing:
 #   #   lang: null                # language of the lines if not English, e.g. "it"
 #   #   lines: []                 # one string per line
-#   photos: null                  # file in src/_data/photos/ without ".yml"; null = no Photos section
+#   report_file: null             # the full report as a PDF under /assets/documents/, linked at the end
+#   # report_file:                # of the Report section (shown only with report), or null:
+#   #   url: null                 # "/assets/documents/<slug>-report.pdf"
+#   #   size: null                # file size as shown in the link text, e.g. "541 KB"
+#   photos: null                 # file in src/_data/photos/ without ".yml"; null = no Photos section
 #   milestones: []                # key dates in order; the state is set by hand (no build-time "today")
 #   # - label: null               # e.g. abstract deadline, registration deadline
 #   #   date: null                # "YYYY-MM-DD", quoted; null = TBA

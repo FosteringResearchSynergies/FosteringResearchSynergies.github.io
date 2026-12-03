@@ -4,8 +4,10 @@
      <div class="wrap">
        (section head)
        <h3 class="next-band-poster">
-         <span class="next-band-kicker">FRS 2026</span>
-         <span class="next-band-city chars-5">Parma</span>
+         <a class="next-band-link" href="/editions/2026-parma/">     on the home only: the page of the edition
+           <span class="next-band-kicker">FRS 2026</span>
+           <span class="next-band-city chars-5">Parma</span>
+         </a>
        </h3>
        <dl class="next-band-facts">
          <div class="next-band-fact"><dt class="label">Dates</dt><dd>...</dd></div>
@@ -14,7 +16,9 @@
      </div>
    </section>
 
-   chars-N (base.css) is the number of letters of the city: the name fills the width of the poster. */
+   chars-N (base.css) is the number of letters of the city: the name fills the width of the poster.
+   On the home the poster is a link to the page of the edition: the poster (kicker and city) is the target, the city
+   is underlined on hover and the focus ring frames it, as the cities of the list of editions. */
 
 .next-band {
     --fact-height: 8.5rem;
@@ -24,6 +28,19 @@
     display: grid;
     gap: var(--space-2);
     container-type: inline-size;
+}
+
+.next-band-link {
+    display: grid;
+    justify-self: start;   /* the target is the poster, not the empty band beside it */
+    gap: var(--space-2);
+    text-decoration: none;
+}
+
+.next-band-link:hover .next-band-city {
+    text-decoration: underline;
+    text-decoration-thickness: 0.04em;
+    text-underline-offset: 0.08em;
 }
 
 .next-band-kicker {
