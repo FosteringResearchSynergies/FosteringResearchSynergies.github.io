@@ -20,6 +20,29 @@
    Filets and secondary text follow the surface (layout.css), so the head reads the same on paper and on
    the blue field. From 64rem the body of a section starts under the section title (column 2). */
 
+/* ---------- Cover ---------- */
+/* Illustration across the page above the head (cover in editions.yml), in colour: it is not a
+   photograph (photo.css). Whole on narrow screens, then a band cut from the lower middle of the image,
+   where the subject is, so that the head still starts within the first screen.
+   <div class="edition-cover"><img src="...-1536.jpg" srcset="..." width="1536" height="1024" alt=""></div> */
+.edition-cover img {
+    width: 100%;
+    object-fit: cover;
+    object-position: 50% 70%;
+}
+
+@media (min-width: 48rem) {
+    .edition-cover img {
+        aspect-ratio: 5 / 2;
+    }
+}
+
+@media (min-width: 90rem) {
+    .edition-cover img {
+        aspect-ratio: 3 / 1;
+    }
+}
+
 /* ---------- Head ---------- */
 .edition-hero {
     padding-top: var(--space-fluid-xl);
