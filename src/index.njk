@@ -48,8 +48,10 @@ eleventyComputed:
     <div class="wrap">
         {{ sectionHead("Next edition", "next-edition-title", "0" ~ num) }}
         <h3 class="next-band-poster">
-            <span class="next-band-kicker">{{ site.short_name }} {{ next.year or placeholder("tba") }}</span>
-            <span class="next-band-city chars-{{ next.city | fitChars }}">{{ next.city or placeholder("tba") }}</span>
+            <a class="next-band-link" href="/editions/{{ next.slug }}/">
+                <span class="next-band-kicker">{{ site.short_name }} {{ next.year or placeholder("tba") }}</span>
+                <span class="next-band-city chars-{{ next.city | fitChars }}">{{ next.city or placeholder("tba") }}</span>
+            </a>
         </h3>
         <dl class="next-band-facts">
             <div class="next-band-fact">
