@@ -9,6 +9,7 @@ eleventyComputed:
 ---
 {#- Page of one edition: its entry of src/_data/editions.yml, passed as "edition" by the template
     src/editions/edition.njk, and its program in src/_data/programs/. Styles: src/assets/css/edition.css.
+    Before the head, when there is one, the cover (cover): a decorative illustration across the page.
     Always shown: the head (status, version, the label as a poster: name or "FRS <year>", then the city
     across the page) with the dates (TBA while unknown), and About (the summary, or a lorem placeholder
     until the team writes it). For the next edition the head also gives the venue (TBA while unknown),
@@ -36,7 +37,13 @@ eleventyComputed:
 {%- for point in info %}{% if not (point.title and point.text) %}{{ ('edition "' + edition.slug + '": every info point needs a title and a text') | fail }}{% endif %}{% endfor -%}
 {%- set funding = edition.funding -%}
 {%- if funding and funding.image and not (funding.image_width and funding.image_height and funding.image_alt) %}{{ ('edition "' + edition.slug + '": the funding image needs image_width, image_height and image_alt') | fail }}{% endif -%}
+{%- if edition.cover and not (edition.cover.image and edition.cover.width and edition.cover.height) %}{{ ('edition "' + edition.slug + '": the cover needs image, width and height') | fail }}{% endif -%}
 {%- set num = 0 %}
+{%- if edition.cover %}
+<div class="edition-cover">
+    <img src="{{ edition.cover.image }}-1536.jpg" srcset="{{ edition.cover.image }}-960.jpg 960w, {{ edition.cover.image }}-1536.jpg 1536w" sizes="100vw" width="{{ edition.cover.width }}" height="{{ edition.cover.height }}" alt="" fetchpriority="high" decoding="async">
+</div>
+{%- endif %}
 <header class="edition-hero{% if isNext %} surface-accent{% endif %}">
     <div class="wrap">
         <p class="edition-hero-meta">
