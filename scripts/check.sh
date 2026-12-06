@@ -110,8 +110,15 @@ if [[ -n "$hv" ]]; then
 fi
 
 echo "== Internal links (every page)"
-(cd "$SITE" && npx --no-install linkinator "${pages[@]}" --server-root "$SITE" --recurse --verbosity error \
-    --skip '^(?!http://localhost)https?://') 2>&1 | scrub | redact || status=1
+# linkinator serves the site on 127.0.0.1 (localhost up to version 7): every other http(s) URL is skipped.
+# A crawl that checks no link means the skip rule caught the site itself: that is a failure, not a pass.
+links="$(cd "$SITE" && npx --no-install linkinator "${pages[@]}" --server-root "$SITE" --recurse --verbosity error \
+    --skip '^(?!http://(localhost|127\.0\.0\.1)[:/])https?://' 2>&1)" || status=1
+printf '%s\n' "$links" | scrub | redact
+if printf '%s\n' "$links" | grep -Eq 'scanned 0 links'; then
+    echo "  no link checked: the skip rule excludes the local server"
+    status=1
+fi
 
 echo "== Fake links and form targets (\"#\", \"\", javascript:; pages and scripts)"
 flag "$(locate "(href|action)[[:space:]]*=[[:space:]]*[\"'][[:space:]]*(#|javascript:[^\"']*)?[[:space:]]*[\"']" "${texts[@]}")"
