@@ -44,6 +44,11 @@
       - "Se questo workshop avrà portato a qualcosa"
       - "nessuno può dirlo,"
       - "Ai Fostering l'ardua sentenza (cit.)"
+  # The full final report as the organizers wrote it ("Report IMT-CREF Workshop.pdf", 3 pages, from the
+  # organizer on 3 December 2026).
+  report_file:
+    url: "/assets/documents/frs-2023-lucca-report.pdf"
+    size: "541 KB"
   photos: null
   milestones: []
   links:
@@ -219,6 +224,12 @@
       text: "Meals and coffee breaks are provided at agreed prices at Il Pedale Veloce: about 80 € per person in total, paid on site meal by meal. You get a receipt for each meal, so you can claim them as mission expenses with your institution."
   report: null
   report_closing: null
+  # Cover illustration "FRS 26" (Piazza Duomo of Parma at sunset), from the organizer (3 December 2026).
+  # Decorative: its only text, "FRS 26", repeats the title of the page, so the alt text is empty.
+  cover:
+    image: "/assets/images/editions/2026-parma/cover"
+    width: 1536
+    height: 1024
   photos: null
   milestones: []
   links:
@@ -252,7 +263,16 @@
 #   # report_closing:
 #   #   lang: null                # language of the lines if not English, e.g. "it"
 #   #   lines: []                 # one string per line
-#   photos: null                  # file in src/_data/photos/ without ".yml"; null = no Photos section
+#   report_file: null             # the full report as a PDF under /assets/documents/, linked at the end
+#   # report_file:                # of the Report section (shown only with report), or null:
+#   #   url: null                 # "/assets/documents/<slug>-report.pdf"
+#   #   size: null                # file size as shown in the link text, e.g. "541 KB"
+#   cover: null                   # illustration across the page above the head, or null:
+#   # cover:                      # decorative (empty alt text): never the only place of a fact
+#   #   image: null               # path without suffix: the files are <image>-960.jpg and <image>-1536.jpg
+#   #   width: null               # pixels of the larger file
+#   #   height: null
+#   photos: null                 # file in src/_data/photos/ without ".yml"; null = no Photos section
 #   milestones: []                # key dates in order; the state is set by hand (no build-time "today")
 #   # - label: null               # e.g. abstract deadline, registration deadline
 #   #   date: null                # "YYYY-MM-DD", quoted; null = TBA

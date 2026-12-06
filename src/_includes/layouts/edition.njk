@@ -9,6 +9,7 @@ eleventyComputed:
 ---
 {#- Page of one edition: its entry of src/_data/editions.yml, passed as "edition" by the template
     src/editions/edition.njk, and its program in src/_data/programs/. Styles: src/assets/css/edition.css.
+    Before the head, when there is one, the cover (cover): a decorative illustration across the page.
     Always shown: the head (status, version, the label as a poster: name or "FRS <year>", then the city
     across the page) with the dates (TBA while unknown), and About (the summary, or a lorem placeholder
     until the team writes it). For the next edition the head also gives the venue (TBA while unknown),
@@ -16,8 +17,8 @@ eleventyComputed:
     band of the home. Shown when there are data: host, venue and participants in the head; the key
     dates (milestones), with their state set by hand; the program ("Program TBA" for the next edition until it exists);
     the practical info (info), points written by the team; the final report, paragraphs written by
-    the team; the photos, in src/_data/photos/; the funding band, which carries the
-    funder's wording and logos unchanged. The next edition stands on the blue field, past ones on paper. -#}
+    the team, with a link to the full report (report_file, a PDF) when there is one; the photos, in
+    src/_data/photos/; the funding band, which carries the funder's wording and logos unchanged. The next edition stands on the blue field, past ones on paper. -#}
 {%- from "placeholder.njk" import placeholder -%}
 {%- from "section-head.njk" import sectionHead -%}
 {%- from "program.njk" import programDays -%}
@@ -36,7 +37,13 @@ eleventyComputed:
 {%- for point in info %}{% if not (point.title and point.text) %}{{ ('edition "' + edition.slug + '": every info point needs a title and a text') | fail }}{% endif %}{% endfor -%}
 {%- set funding = edition.funding -%}
 {%- if funding and funding.image and not (funding.image_width and funding.image_height and funding.image_alt) %}{{ ('edition "' + edition.slug + '": the funding image needs image_width, image_height and image_alt') | fail }}{% endif -%}
+{%- if edition.cover and not (edition.cover.image and edition.cover.width and edition.cover.height) %}{{ ('edition "' + edition.slug + '": the cover needs image, width and height') | fail }}{% endif -%}
 {%- set num = 0 %}
+{%- if edition.cover %}
+<div class="edition-cover">
+    <img src="{{ edition.cover.image }}-1536.jpg" srcset="{{ edition.cover.image }}-960.jpg 960w, {{ edition.cover.image }}-1536.jpg 1536w" sizes="100vw" width="{{ edition.cover.width }}" height="{{ edition.cover.height }}" alt="" fetchpriority="high" decoding="async">
+</div>
+{%- endif %}
 <header class="edition-hero{% if isNext %} surface-accent{% endif %}">
     <div class="wrap">
         <p class="edition-hero-meta">
@@ -152,7 +159,7 @@ eleventyComputed:
     <div class="wrap">
         {{ sectionHead("Practical info", "practical-info-title", "0" ~ num) }}
         <div class="edition-body">
-            <ul class="point-list">
+            <ul class="point-list is-split">
                 {%- for point in info %}
                 <li class="point">
                     <h3 class="point-title">{{ point.title }}</h3>
@@ -179,6 +186,9 @@ eleventyComputed:
                 <p class="edition-report-closing"{% if edition.report_closing.lang %} lang="{{ edition.report_closing.lang }}"{% endif %}>
                     {%- for line in edition.report_closing.lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor -%}
                 </p>
+                {%- endif %}
+                {%- if edition.report_file %}
+                <p class="edition-report-file"><a href="{{ edition.report_file.url }}" type="application/pdf">Read the full report</a> <span class="edition-report-file-meta">(PDF{% if edition.report_file.size %}, {{ edition.report_file.size }}{% endif %})</span></p>
                 {%- endif %}
             </div>
         </div>
