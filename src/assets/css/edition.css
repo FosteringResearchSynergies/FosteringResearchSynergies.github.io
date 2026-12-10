@@ -21,9 +21,9 @@
    the blue field. From 64rem the body of a section starts under the section title (column 2). */
 
 /* ---------- Cover ---------- */
-/* Illustration across the page above the head (cover in editions.yml), in colour: it is not a
+/* Illustration across the page under the head (cover in editions.yml), in colour: it is not a
    photograph (photo.css). Whole on narrow screens, then a band cut from the lower middle of the image,
-   where the subject is, so that the head still starts within the first screen.
+   where the subject is.
    <div class="edition-cover"><img src="...-1536.jpg" srcset="..." width="1536" height="1024" alt=""></div> */
 .edition-cover img {
     width: 100%;

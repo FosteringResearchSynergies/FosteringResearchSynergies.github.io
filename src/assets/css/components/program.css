@@ -12,6 +12,7 @@
              <p class="program-table-title">Session 1</p>
              <p class="program-table-theme">Network Theory and Structure</p>
              <ol class="program-table-talks"><li><span class="program-table-speaker">Name</span> Title</li></ol>
+             <ol class="program-table-talks is-names"><li>Name</li><li>Name</li></ol>   talks without titles
              <p class="program-table-note">...</p>
            </td>
          </tr>
@@ -110,6 +111,21 @@
 
 .program-table-speaker {
     font-weight: 600;
+}
+
+/* Talks known only by their speakers: one line of names, in the colour of a note */
+.program-table-talks.is-names {
+    display: block;
+    margin-top: 0;
+    color: var(--color-ink-2);
+}
+
+.program-table-talks.is-names > li {
+    display: inline;
+}
+
+.program-table-talks.is-names > li:not(:last-child)::after {
+    content: ", ";
 }
 
 .program-table tr[data-type="keynote"] .program-table-title {
