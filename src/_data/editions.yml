@@ -224,6 +224,10 @@
       text: "Meals and coffee breaks are provided at agreed prices at Il Pedale Veloce: about 80 € per person in total, paid on site meal by meal. You get a receipt for each meal, so you can claim them as mission expenses with your institution."
   report: null
   report_closing: null
+  # Flyer of the edition by the team (PDF of 8 December 2026, from the organizer on 10 December 2026).
+  flyer:
+    url: "/assets/documents/frs-2026-parma-flyer.pdf"
+    size: "63 KB"
   # Cover illustration "FRS 26" (Piazza Duomo of Parma at sunset), from the organizer (3 December 2026).
   # Decorative: its only text, "FRS 26", repeats the title of the page, so the alt text is empty.
   cover:
@@ -267,6 +271,10 @@
 #   # report_file:                # of the Report section (shown only with report), or null:
 #   #   url: null                 # "/assets/documents/<slug>-report.pdf"
 #   #   size: null                # file size as shown in the link text, e.g. "541 KB"
+#   flyer: null                   # the edition flyer as a PDF under /assets/documents/, downloaded from
+#   # flyer:                      # the head of the page, or null:
+#   #   url: null                 # "/assets/documents/<slug>-flyer.pdf"
+#   #   size: null                # file size as shown next to the link, e.g. "63 KB"
 #   cover: null                   # illustration across the page above the head, or null:
 #   # cover:                      # decorative (empty alt text): never the only place of a fact
 #   #   image: null               # path without suffix: the files are <image>-960.jpg and <image>-1536.jpg
