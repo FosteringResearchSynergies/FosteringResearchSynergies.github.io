@@ -275,7 +275,7 @@
 #   # flyer:                      # the head of the page, or null:
 #   #   url: null                 # "/assets/documents/<slug>-flyer.pdf"
 #   #   size: null                # file size as shown next to the link, e.g. "63 KB"
-#   cover: null                   # illustration across the page under the head, or null:
+#   cover: null                   # illustration across the page after the practical info, or null:
 #   # cover:                      # decorative (empty alt text): never the only place of a fact
 #   #   image: null               # path without suffix: the files are <image>-960.jpg and <image>-1536.jpg
 #   #   width: null               # pixels of the larger file
