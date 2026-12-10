@@ -102,7 +102,7 @@ eleventyComputed:
 </header>
 {%- if edition.cover %}
 <div class="edition-cover">
-    <img src="{{ edition.cover.image }}-1536.jpg" srcset="{{ edition.cover.image }}-960.jpg 960w, {{ edition.cover.image }}-1536.jpg 1536w" sizes="100vw" width="{{ edition.cover.width }}" height="{{ edition.cover.height }}" alt="" decoding="async">
+    <img src="{{ edition.cover.image }}-1536.jpg" srcset="{{ edition.cover.image }}-960.jpg 960w, {{ edition.cover.image }}-1536.jpg 1536w" sizes="100vw" width="{{ edition.cover.width }}" height="{{ edition.cover.height }}" alt="">
 </div>
 {%- endif %}
 {%- set num = num + 1 %}
