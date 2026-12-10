@@ -47,11 +47,20 @@
                     <p><span class="program-table-speaker">{{ speaker.name or placeholder("tba", "Speaker") }}</span>{% if speaker.affiliation %}, {{ speaker.affiliation }}{% endif %}</p>
                     {%- endfor %}
                     {%- if slot.talks and slot.talks.length %}
+                    {#- Only speakers, no titles yet: one light line of names ("Fessina, Barbieri, TBA") #}
+                    {%- if not (slot.talks | selectattr("title") | length) %}
+                    <ol class="program-table-talks is-names">
+                        {%- for talk in slot.talks %}
+                        <li>{{ talk.speaker or placeholder("tba") }}</li>
+                        {%- endfor %}
+                    </ol>
+                    {%- else %}
                     <ol class="program-table-talks">
                         {%- for talk in slot.talks %}
                         <li>{% if talk.speaker %}<span class="program-table-speaker">{{ talk.speaker }}</span>{% if talk.title %} – {% endif %}{% elif not talk.title %}{{ placeholder("tba", "Speaker") }}{% endif %}{{ talk.title }}</li>
                         {%- endfor %}
                     </ol>
+                    {%- endif %}
                     {%- endif %}
                     {%- if slot.note %}
                     <p class="program-table-note">{{ slot.note }}</p>

@@ -19,6 +19,6 @@
 #         # - name: null
 #         #   affiliation: null
 #         talks: []               # talks inside a session, in order
-#         # - speaker: null       # null with a null title: "Speaker TBA"
+#         # - speaker: null       # null with a null title: TBA; talks without titles: one line of names
 #         #   title: null
 #         note: null              # one line under the title, as published
