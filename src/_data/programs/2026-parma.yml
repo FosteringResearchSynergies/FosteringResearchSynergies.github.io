@@ -1,26 +1,23 @@
-# Draft program of v4.0 Parma (2026). Keys: see _example.yml. Sources, from the team (9 November 2026): the
-# skeleton suggested by the organizers ("day 1: welcome, round table of introductions; day 2: keynote and
-# group activities; day 3: group activities"), to be updated as the structure is decided; the team's
-# brainstorming notes for the times of the three days (16 December 14-18, 17 December 11-18, 18 December
-# 11-16), the slots of the first day and the ideas for the activities; the founding assembly on the last day.
-# Meals at Il Pedale Veloce are not in the program until their times are known (practical info of the edition).
-# Rooms of each day: from the organizer (30 November 2026).
-note: "Draft program: the structure of the three days. Times and activities will be updated as the organizing committee defines them."
+# Program of v4.0 Parma (2026). Keys: see _example.yml. Source: the edition flyer by the team
+# ("FRS 2026 Parma", PDF of 8 December 2026, from the organizer on 10 December 2026), also published at
+# /assets/documents/frs-2026-parma-flyer.pdf. The flyer gives only the start of each slot and the time span
+# of each day: slots have no end time. Speakers of the talks are written as in the flyer (surnames).
+note: "The program is still taking shape: we are collecting proposals from participants for the open slots."
 days:
   - date: "2026-12-16"
     title: "Welcome and introductions"
-    note: "Room D, Economics campus, Via J. F. Kennedy 6"
+    note: "Room D, 14:00 to 18:00. Economics campus, Via J. F. Kennedy 6"
     slots:
       - start: "14:00"
-        end: "14:30"
+        end: null
         type: other
         title: "Opening"
         theme: null
         speakers: []
         talks: []
-        note: null
+        note: "What is Fostering?"
       - start: "14:30"
-        end: "16:00"
+        end: null
         type: session
         title: "Round of introductions"
         theme: null
@@ -28,7 +25,7 @@ days:
         talks: []
         note: "Two minutes each: who you are and what you work on."
       - start: "16:00"
-        end: "16:30"
+        end: null
         type: break
         title: "Coffee break"
         theme: null
@@ -36,34 +33,120 @@ days:
         talks: []
         note: null
       - start: "16:30"
-        end: "18:00"
+        end: null
         type: social
-        title: "Complexity quiz and statistical physics mini-games"
+        title: "Complexity quiz"
         theme: null
         speakers: []
         talks: []
         note: null
   - date: "2026-12-17"
-    title: "Keynotes and group activities"
-    note: "Room K10, Economics campus, Via J. F. Kennedy 6"
+    title: "Keynote, talks and panel"
+    note: "Room K10, 10:00 to 17:00. Economics campus, Via J. F. Kennedy 6"
     slots:
-      - start: "11:00"
-        end: "18:00"
-        type: session
-        title: "Keynotes and Fostering activities"
+      - start: "10:00"
+        end: null
+        type: keynote
+        title: null
+        theme: null
+        speakers:
+          - name: "Christian Keup"
+            affiliation: null
+        talks: []
+        note: null
+      - start: "10:45"
+        end: null
+        type: break
+        title: "Coffee break"
         theme: null
         speakers: []
         talks: []
-        note: "Group activities and discussions. Ideas on the table: AI in scientific research (tips and tricks), a spotlight on open-source software and its hidden gems."
+        note: null
+      - start: "11:15"
+        end: null
+        type: session
+        title: "Talk session I"
+        theme: null
+        speakers: []
+        talks:
+          - speaker: "Fessina"
+            title: null
+          - speaker: "Barbieri"
+            title: null
+          - speaker: null
+            title: null
+        note: null
+      - start: "12:30"
+        end: null
+        type: break
+        title: "Lunch"
+        theme: null
+        speakers: []
+        talks: []
+        note: null
+      - start: "14:00"
+        end: null
+        type: session
+        title: "Talk session II"
+        theme: null
+        speakers: []
+        talks:
+          - speaker: "Mario"
+            title: null
+          - speaker: "Baroni"
+            title: null
+          - speaker: "Bova"
+            title: null
+        note: null
+      - start: "15:00"
+        end: null
+        type: session
+        title: "Panel discussion"
+        theme: "How do you use AI for research?"
+        speakers: []
+        talks: []
+        note: null
+      - start: "16:30"
+        end: null
+        type: break
+        title: "Coffee break"
+        theme: null
+        speakers: []
+        talks: []
+        note: null
   - date: "2026-12-18"
-    title: "Group activities and FRS founding assembly"
-    note: "Room K10, Economics campus, Via J. F. Kennedy 6"
+    title: "FRS founding assembly"
+    note: "Room K10, 10:30 to 16:00. Economics campus, Via J. F. Kennedy 6"
     slots:
-      - start: "11:00"
-        end: "16:00"
-        type: session
-        title: "Fostering activities and FRS founding assembly"
+      - start: "10:30"
+        end: null
+        type: break
+        title: "Welcome coffee"
         theme: null
         speakers: []
         talks: []
-        note: "The founding moment of a more structured FRS entity, horizontal and cooperative."
+        note: null
+      - start: "11:00"
+        end: null
+        type: session
+        title: "Panel discussion"
+        theme: "Fostering association and manifesto"
+        speakers: []
+        talks: []
+        note: null
+      - start: "12:30"
+        end: null
+        type: break
+        title: "Lunch"
+        theme: null
+        speakers: []
+        talks: []
+        note: null
+      - start: "14:00"
+        end: null
+        type: social
+        title: "Social tour and farewell"
+        theme: null
+        speakers: []
+        talks: []
+        note: null
