@@ -54,7 +54,7 @@ non esistono ancora. I dettagli sono in [`CLAUDE.md`](CLAUDE.md).
 
 ## Anteprima e controlli in locale
 
-Servono `bash`, `python3`, Node.js 20 o successivo con npm e Google Chrome o Chromium (se non è nel
+Servono `bash`, `python3`, Node.js 22 (22.22 o successivo) o 24 (24.8 o successivo) con npm e Google Chrome o Chromium (se non è nel
 PATH: `CHROME=/percorso/di/chrome`). Su Windows usa Git Bash, con `python3` nel PATH.
 
 ```bash

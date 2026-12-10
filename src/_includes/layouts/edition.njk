@@ -14,7 +14,8 @@ eleventyComputed:
     across the page) with the dates (TBA while unknown), and About (the summary, or a lorem placeholder
     until the team writes it). For the next edition the head also gives the venue (TBA while unknown),
     the call for abstracts (a link, or TBA) and the registration (a link, or "Not open yet"), as the blue
-    band of the home. Shown when there are data: host, venue and participants in the head; the key
+    band of the home. Shown when there are data: host, venue, participants and a link to download the
+    flyer (flyer, a PDF) in the head; the key
     dates (milestones), with their state set by hand; the program ("Program TBA" for the next edition until it exists);
     the practical info (info), points written by the team; the final report, paragraphs written by
     the team, with a link to the full report (report_file, a PDF) when there is one; the photos, in
@@ -37,6 +38,7 @@ eleventyComputed:
 {%- for point in info %}{% if not (point.title and point.text) %}{{ ('edition "' + edition.slug + '": every info point needs a title and a text') | fail }}{% endif %}{% endfor -%}
 {%- set funding = edition.funding -%}
 {%- if funding and funding.image and not (funding.image_width and funding.image_height and funding.image_alt) %}{{ ('edition "' + edition.slug + '": the funding image needs image_width, image_height and image_alt') | fail }}{% endif -%}
+{%- if edition.flyer and not edition.flyer.url %}{{ ('edition "' + edition.slug + '": the flyer needs a url') | fail }}{% endif -%}
 {%- if edition.cover and not (edition.cover.image and edition.cover.width and edition.cover.height) %}{{ ('edition "' + edition.slug + '": the cover needs image, width and height') | fail }}{% endif -%}
 {%- set num = 0 %}
 {%- if edition.cover %}
@@ -93,6 +95,12 @@ eleventyComputed:
             <div class="edition-fact">
                 <dt class="label">Registration</dt>
                 <dd>{% if edition.links.registration %}<a href="{{ edition.links.registration }}">{{ edition.registration_text or "Register" }}</a>{% else %}Not open yet{% endif %}</dd>
+            </div>
+            {%- endif %}
+            {%- if edition.flyer %}
+            <div class="edition-fact">
+                <dt class="label">Flyer</dt>
+                <dd><a href="{{ edition.flyer.url }}" type="application/pdf" download>Download the flyer</a> <span class="edition-fact-detail">PDF{% if edition.flyer.size %}, {{ edition.flyer.size }}{% endif %}</span></dd>
             </div>
             {%- endif %}
         </dl>

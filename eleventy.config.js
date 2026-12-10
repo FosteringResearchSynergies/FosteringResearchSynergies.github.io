@@ -1,7 +1,7 @@
 // Eleventy 3: sources in src/, output in _site/ (the only thing published, see docs/ROADMAP.md).
 //   npm run build               # deletes _site/, then builds it
 //   npm run dev -- --port=N     # local preview; a busy port is an error, never a silent switch
-import yaml from "js-yaml";
+import { load as loadYaml } from "js-yaml";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
     "October", "November", "December"];
@@ -10,7 +10,9 @@ const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 export default function (eleventyConfig) {
     // Data files in YAML (src/_data/*.yml). An empty or comment-only file is null. Unquoted dates
     // become JavaScript dates: the data files quote them ("2026-05-12").
-    eleventyConfig.addDataExtension("yml,yaml", (contents) => yaml.load(contents) ?? null);
+    // js-yaml 5 refuses a file without a document, so such a file is null before it gets there.
+    eleventyConfig.addDataExtension("yml,yaml", (contents) =>
+        /^[ \t]*[^#\s]/m.test(contents) ? (loadYaml(contents) ?? null) : null);
 
     // Static files, copied as they are. src/assets/ is served as /assets/; pictures/ comes from the old
     // static site and keeps its URLs; favicon.ico stays at the root, where browsers ask for it.

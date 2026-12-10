@@ -49,7 +49,7 @@
                     {%- if slot.talks and slot.talks.length %}
                     <ol class="program-table-talks">
                         {%- for talk in slot.talks %}
-                        <li>{% if talk.speaker %}<span class="program-table-speaker">{{ talk.speaker }}</span>{% if talk.title %} – {% endif %}{% endif %}{{ talk.title }}</li>
+                        <li>{% if talk.speaker %}<span class="program-table-speaker">{{ talk.speaker }}</span>{% if talk.title %} – {% endif %}{% elif not talk.title %}{{ placeholder("tba", "Speaker") }}{% endif %}{{ talk.title }}</li>
                         {%- endfor %}
                     </ol>
                     {%- endif %}
