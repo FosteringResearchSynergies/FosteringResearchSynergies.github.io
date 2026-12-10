@@ -18,7 +18,7 @@ eleventyComputed:
     dates (milestones), with their state set by hand; the program ("Program TBA" for the next edition until it exists);
     the practical info (info), points written by the team; the final report, paragraphs written by
     the team, with a link to the full report (report_file, a PDF) when there is one; the photos, in
-    src/_data/photos/; the cover (cover), a decorative illustration across the page under the head; the funding band, which carries the funder's wording and logos unchanged. The next edition stands on the blue field, past ones on paper. -#}
+    src/_data/photos/; the cover (cover), a decorative illustration across the page after the practical info; the funding band, which carries the funder's wording and logos unchanged. The next edition stands on the blue field, past ones on paper. -#}
 {%- from "placeholder.njk" import placeholder -%}
 {%- from "section-head.njk" import sectionHead -%}
 {%- from "program.njk" import programDays -%}
@@ -100,11 +100,6 @@ eleventyComputed:
         </dl>
     </div>
 </header>
-{%- if edition.cover %}
-<div class="edition-cover">
-    <img src="{{ edition.cover.image }}-1536.jpg" srcset="{{ edition.cover.image }}-960.jpg 960w, {{ edition.cover.image }}-1536.jpg 1536w" sizes="100vw" width="{{ edition.cover.width }}" height="{{ edition.cover.height }}" alt="">
-</div>
-{%- endif %}
 {%- set num = num + 1 %}
 
 <section id="about" class="section" aria-labelledby="about-title">
@@ -177,6 +172,11 @@ eleventyComputed:
         </div>
     </div>
 </section>
+{%- endif %}
+{%- if edition.cover %}
+<div class="edition-cover">
+    <img src="{{ edition.cover.image }}-1536.jpg" srcset="{{ edition.cover.image }}-960.jpg 960w, {{ edition.cover.image }}-1536.jpg 1536w" sizes="100vw" width="{{ edition.cover.width }}" height="{{ edition.cover.height }}" alt="">
+</div>
 {%- endif %}
 {%- if edition.report %}
 {%- set num = num + 1 %}
