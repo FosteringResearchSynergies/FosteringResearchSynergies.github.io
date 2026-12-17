@@ -1,10 +1,12 @@
 {#- Site header: brand (a link to the home, not a heading: each page has its own h1), navigation and the
-    theme button. -#}
+    tools: the link to the same page in the other language (include language-link.njk) and the theme
+    button (include theme-toggle.njk). -#}
 <header class="site-header">
     <div class="wrap site-header-inner">
-        <a class="brand" href="/"><span class="brand-mark">{{ site.short_name }}</span> <span class="brand-name">{{ site.name }}</span></a>
+        <a class="brand" href="{{ '/' | localeUrl(lang) }}"><span class="brand-mark">{{ site.short_name }}</span> <span class="brand-name">{{ site.name }}</span></a>
         {% include "nav.njk" %}
         <div class="site-tools">
+            {% include "language-link.njk" %}
             {% include "theme-toggle.njk" %}
         </div>
     </div>

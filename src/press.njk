@@ -1,12 +1,19 @@
 ---
 layout: base.njk
-title: In the press - Fostering Research Synergies
-permalink: /press/index.html
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+  addAllPagesToCollections: true
+permalink: "{{ locale.prefix }}/press/index.html"
+eleventyComputed:
+  title: "{{ 'In the press' | t(lang) }} - {{ site.name }}"
 ---
-{#- What others published about FRS, from src/_data/press.yml: source, title as published, link. -#}
+{#- What others published about FRS, from src/_data/press.yml: source, title as published, link. The titles stay as
+    published; on the Italian page they are marked as English. -#}
 <div class="page-head">
     <div class="wrap">
-        <h1 class="page-title" id="page-title">In the press</h1>
+        <h1 class="page-title" id="page-title">{{ "In the press" | t(lang) }}</h1>
     </div>
 </div>
 
@@ -18,7 +25,7 @@ permalink: /press/index.html
             <li>
                 <a class="arrow-link" href="{{ item.url }}">
                     <span class="label arrow-link-kicker">{{ item.source }}</span>
-                    <span class="arrow-link-title">{{ words.slice(0, -1).join(" ") }} <span class="nowrap">{{ words | last }}&nbsp;<span class="arrow-link-arrow is-external" aria-hidden="true">↑</span></span></span>
+                    <span class="arrow-link-title"{% if lang != "en" %} lang="en"{% endif %}>{{ words.slice(0, -1).join(" ") }} <span class="nowrap">{{ words | last }}&nbsp;<span class="arrow-link-arrow is-external" aria-hidden="true">↑</span></span></span>
                     <span class="arrow-link-meta">{{ item.url.split("/")[2] }}</span>
                 </a>
             </li>

@@ -1,0 +1,261 @@
+# Italian texts of the site (the pages under /it/). Each entry pairs an English text, exactly as it is
+# written in a template or in a data file, with its Italian version: the filter "t" (eleventy.config.js)
+# looks the English text up here and prints the Italian one. A text with no entry stays in English, so
+# after changing an English text update its "en" here too. To list the texts without an entry:
+#   FRS_I18N_REPORT=1 npm run build
+# An entry with the same text on both sides is a name or a title that stays as it is. "context" tells
+# apart two uses of the same English text: {{ "Registration" | t(lang, "label") }} reads the entry with
+# context "label" (the sign-up), {{ slot.title | t(lang) }} the one without (the desk of a program).
+# Not here, because they stay as published: names of people, titles of talks and keynotes, titles of
+# press items, the funder's wording.
+# Translated by Claude at the organizer's request (17 December 2026) from the English texts of the site.
+# TODO(team): rileggere le traduzioni.
+
+# ---------- Interface
+- { en: "Skip to content", it: "Vai al contenuto" }
+- { en: "Main", it: "Principale" }
+- { en: "Home", it: "Home" }
+- { en: "Editions", it: "Edizioni" }
+- { en: "About", it: "Chi siamo" }
+- { en: "Press", it: "Stampa" }
+- { en: "Contact", it: "Contatti" }
+- { en: "Dark", it: "Scuro" }
+- { en: "Light", it: "Chiaro" }
+- { en: "theme", it: "tema" }
+- { en: "Message", it: "Messaggio" }
+- { en: "Mailing list", it: "Mailing list" }
+- { en: "Subscribe on Google Groups", it: "Iscriviti su Google Groups" }
+- { en: "Write to us with the contact form", it: "Scrivici con il modulo di contatto" }
+- { en: "To be announced", it: "Da annunciare" }
+- { en: "Not developed yet:", it: "Non ancora sviluppato:" }
+- { en: "Institutions", it: "Istituzioni" }
+- { en: "In the press", it: "Sulla stampa" }
+
+# ---------- Editions: labels
+- { en: "Next edition", it: "Prossima edizione" }
+- { en: "Past edition", it: "Edizione passata" }
+- { en: "Next", it: "Prossima" }
+- { en: "Edition", it: "Edizione" }
+- { en: "City", it: "Città" }
+- { en: "Details", it: "Dettagli" }
+- { en: "Year", it: "Anno" }
+- { en: "Name", it: "Nome" }
+- { en: "Dates", it: "Date" }
+- { en: "Host", it: "Ospite" }
+- { en: "Venue", it: "Sede" }
+- { en: "Participants", it: "Partecipanti" }
+- { en: "Call for abstracts", it: "Call for abstracts" }
+- { en: "Read the call", it: "Leggi la call" }
+- { en: "Open", it: "Aperta" }
+- { en: "Closed", it: "Chiusa" }
+- { en: "Upcoming", it: "In arrivo" }
+- { en: "Registration", context: "label", it: "Iscrizione" }
+- { en: "Register", it: "Iscriviti" }
+- { en: "Not open yet", it: "Non ancora aperta" }
+- { en: "Express your interest", it: "Manifesta il tuo interesse" }
+- { en: "Flyer", it: "Volantino" }
+- { en: "Download the flyer", it: "Scarica il volantino" }
+- { en: "Key dates", it: "Date importanti" }
+- { en: "Program", it: "Programma" }
+- { en: "Practical info", it: "Informazioni pratiche" }
+- { en: "Report", it: "Resoconto" }
+- { en: "Read the full report", it: "Leggi il resoconto completo" }
+- { en: "Photos", it: "Foto" }
+- { en: "More photos", it: "Altre foto" }
+- { en: "Funding", it: "Finanziamento" }
+- { en: "Time", it: "Ora" }
+- { en: "Session", it: "Sessione" }
+- { en: "Day", it: "Giorno" }
+- { en: "Speaker", it: "Relatore" }
+
+# ---------- Cities, hosts, venues
+- { en: "Lucca", it: "Lucca" }
+- { en: "Vienna", it: "Vienna" }
+- { en: "Rome", it: "Roma" }
+- { en: "Lipari", it: "Lipari" }
+- { en: "Parma", it: "Parma" }
+- { en: "CREF", it: "CREF" }
+- { en: "IMT", it: "IMT" }
+- { en: "IMT Lucca", it: "IMT Lucca" }
+- { en: "University of Parma", it: "Università di Parma" }
+- { en: "University of Pavia", it: "Università di Pavia" }
+- { en: "University of Parma and Il Pedale Veloce", it: "Università di Parma e Il Pedale Veloce" }
+- { en: "Economics campus, Via J. F. Kennedy 6, Parma", it: "Campus di Economia, Via J. F. Kennedy 6, Parma" }
+- { en: "Complexity Science Hub (CSH), Vienna", it: "Complexity Science Hub (CSH), Vienna" }
+- { en: "CREF, Palazzina di Via Panisperna, inside the Ministry of the Interior complex", it: "CREF, Palazzina di Via Panisperna, all'interno del complesso del Ministero dell'Interno" }
+- { en: "Piazza del Viminale 1, 00184 Rome", it: "Piazza del Viminale 1, 00184 Roma" }
+- { en: "Lipari School on Complex Systems", it: "Lipari School on Complex Systems" }
+- { en: "Hotel Giardino sul Mare", it: "Hotel Giardino sul Mare" }
+- { en: "Sagrestia, San Francesco building, IMT", it: "Sagrestia, complesso di San Francesco, IMT" }
+- { en: "Piazza San Francesco 17, Lucca", it: "Piazza San Francesco 17, Lucca" }
+- { en: "Centro Ricerche Enrico Fermi (CREF)", it: "Centro Ricerche Enrico Fermi (CREF)" }
+- { en: "IMT School for Advanced Studies Lucca", it: "Scuola IMT Alti Studi Lucca" }
+- { en: "Complexity Science Hub (CSH)", it: "Complexity Science Hub (CSH)" }
+
+# ---------- Home
+- en: "An informal association of PhD students and postdoctoral researchers fostering collaboration and knowledge exchange through workshops and conferences."
+  it: "Un'associazione informale di dottorandi e ricercatori postdoc che promuove la collaborazione e lo scambio di conoscenze attraverso workshop e conferenze."
+- { en: "Group photo of the participants on the steps of CREF", it: "Foto di gruppo dei partecipanti sulla scalinata del CREF" }
+- { en: "FRS 2024 on the steps of CREF, Rome.", it: "FRS 2024 sulla scalinata del CREF, Roma." }
+- { en: "Group photo", it: "Foto di gruppo" }
+- { en: "A talk at FRS 2024 in Rome", it: "Un talk a FRS 2024 a Roma" }
+- { en: "Who we are", it: "Chi siamo" }
+- en: "We are an informal association of PhD students and postdoctoral researchers committed to advancing research through collaboration and networking."
+  it: "Siamo un'associazione informale di dottorandi e ricercatori postdoc impegnati a far avanzare la ricerca attraverso la collaborazione e il networking."
+- { en: "What we do", it: "Cosa facciamo" }
+- en: 'We organize small workshops and conferences <span class="nowrap">1-2</span> times per year, bringing together early-career researchers to share ideas and foster connections.'
+  it: 'Organizziamo piccoli workshop e conferenze <span class="nowrap">1-2</span> volte all''anno, riunendo ricercatori a inizio carriera per condividere idee e creare legami.'
+- { en: "Join us", it: "Unisciti a noi" }
+- en: "Whether you're a PhD student or postdoc, you're welcome to participate in our events and become part of our growing community."
+  it: "Che tu stia facendo il dottorato o un postdoc, sei benvenuto ai nostri eventi e nella nostra comunità in crescita."
+
+# ---------- About
+- { en: "About Our Network", it: "La nostra rete" }
+- { en: "Building bridges in early-career research", it: "Costruire ponti nella ricerca a inizio carriera" }
+- { en: "Our Mission", it: "La nostra missione" }
+- en: "Fostering Research Synergies is an informal association dedicated to fostering collaboration, knowledge sharing, and professional development among early-career researchers. We believe that bringing together talented PhD students and postdoctoral researchers creates opportunities for meaningful scientific exchange and lasting professional relationships."
+  it: "Fostering Research Synergies è un'associazione informale dedicata a promuovere la collaborazione, la condivisione delle conoscenze e la crescita professionale tra i ricercatori a inizio carriera. Crediamo che riunire dottorandi e ricercatori postdoc di talento crei occasioni di scambio scientifico significativo e relazioni professionali durature."
+- { en: "What We Do", it: "Cosa facciamo" }
+- en: 'We organize small-scale workshops and conferences <span class="nowrap">1-2</span> times per year, carefully designed to:'
+  it: 'Organizziamo workshop e conferenze di piccole dimensioni <span class="nowrap">1-2</span> volte all''anno, pensati con cura per:'
+- { en: "Share Research", it: "Condividere la ricerca" }
+- en: "Provide a supportive environment for presenting research findings and receiving constructive feedback from peers."
+  it: "Offrire un ambiente accogliente in cui presentare i risultati della propria ricerca e ricevere un riscontro costruttivo dai colleghi."
+- { en: "Network & Collaborate", it: "Fare rete e collaborare" }
+- en: "Create opportunities for interdisciplinary connections that can lead to future collaborations."
+  it: "Creare occasioni di contatto interdisciplinare che possano portare a collaborazioni future."
+- { en: "Learn & Grow", it: "Imparare e crescere" }
+- en: "Offer workshops, keynote talks, and panel discussions on topics relevant to early-career researchers."
+  it: "Proporre workshop, keynote e tavole rotonde su temi rilevanti per i ricercatori a inizio carriera."
+- { en: "Our Community", it: "La nostra comunità" }
+- en: "Our network brings together researchers from diverse backgrounds and disciplines. Whether you're working in natural sciences, engineering, social sciences, or humanities, you'll find a welcoming community of peers who share your passion for research and discovery."
+  it: "La nostra rete riunisce ricercatori con percorsi e discipline diverse. Che tu lavori nelle scienze naturali, nell'ingegneria, nelle scienze sociali o nelle discipline umanistiche, troverai una comunità accogliente di colleghi che condividono la tua passione per la ricerca e la scoperta."
+- { en: "Get Involved", it: "Partecipa" }
+- { en: "There are several ways to participate in our community:", it: "Ci sono diversi modi per partecipare alla nostra comunità:" }
+- { en: "Attend our workshops and conferences", it: "Partecipare ai nostri workshop e alle nostre conferenze" }
+- { en: "Present your research through talks or posters", it: "Presentare la tua ricerca con un talk o un poster" }
+- { en: "Join our organizing committee", it: "Entrare nel comitato organizzatore" }
+- { en: "Help spread the word about our events", it: "Aiutarci a far conoscere i nostri eventi" }
+- { en: "Suggest topics or speakers for future events", it: "Proporre temi o relatori per gli eventi futuri" }
+- { en: "Join the Fostering Movement!", it: "Unisciti al movimento Fostering!" }
+- en: "Interested in future editions? Want to become an organizer? Have ideas to share?"
+  it: "Ti interessano le prossime edizioni? Vuoi diventare organizzatore? Hai idee da condividere?"
+- en: "Because the best workshops are built by the community, for the community."
+  it: "Perché i workshop migliori li costruisce la comunità, per la comunità."
+
+# ---------- Contact
+- { en: "Get in Touch", it: "Scrivici" }
+- { en: "We'd love to hear from you", it: "Ci fa piacere sentirti" }
+- { en: "Contact Information", it: "Recapiti" }
+- en: "Have questions about our events, want to get involved, or need more information? Feel free to reach out to us!"
+  it: "Hai domande sui nostri eventi, vuoi partecipare o ti servono altre informazioni? Scrivici pure!"
+- { en: "Send Us a Message", it: "Mandaci un messaggio" }
+- { en: "Open the contact form", it: "Apri il modulo di contatto" }
+- { en: "(Google Forms) or write to", it: "(Google Forms) oppure scrivi a" }
+- { en: "Organizing Committee", it: "Comitato organizzatore" }
+- en: "Our events are organized by a dedicated team of PhD students and postdocs. If you're interested in joining the organizing committee or have suggestions for future events, please reach out!"
+  it: "I nostri eventi sono organizzati da un gruppo di dottorandi e postdoc. Se ti interessa entrare nel comitato organizzatore o hai proposte per gli eventi futuri, scrivici!"
+
+# ---------- Editions: summaries, reports, practical info
+- en: "The workshop took place over two days in Lucca, bringing together doctoral candidates from the Networks research unit at IMT and doctoral candidates from the Enrico Fermi Research Center in Rome. The workshop aimed to facilitate collaboration and knowledge exchange among the participants."
+  it: "Il workshop si è svolto in due giorni a Lucca e ha riunito i dottorandi dell'unità di ricerca Networks di IMT e i dottorandi del Centro Ricerche Enrico Fermi di Roma. L'obiettivo era favorire la collaborazione e lo scambio di conoscenze tra i partecipanti."
+- en: "The IMT-CREF PhD Workshop successfully achieved its objective of fostering research synergies among doctoral candidates. The diverse format, combining talks, discussions, and social events, created an environment that favored collaboration and knowledge exchange. The workshop showcased the participants' individual research efforts and laid the groundwork for future collaborative initiatives between the Networks research unit at IMT and the Enrico Fermi Research Center."
+  it: "L'IMT-CREF PhD Workshop ha raggiunto il suo obiettivo: favorire sinergie di ricerca tra i dottorandi. Il formato vario, con talk, discussioni e momenti sociali, ha creato un ambiente favorevole alla collaborazione e allo scambio di conoscenze. Il workshop ha messo in luce il lavoro di ricerca di ciascun partecipante e ha posto le basi per future iniziative comuni tra l'unità di ricerca Networks di IMT e il Centro Ricerche Enrico Fermi."
+- en: "For v1.X, FRS spent a day at the Complexity Science Hub in Vienna. Twenty-five talks of five minutes each, in three sessions on networks, economic complexity and complex systems modelling, brought together young researchers from CSH, CREF, IMT Lucca, CEU and beyond, and the day closed with an open group discussion. While in Vienna we also took part in the Cocktail Project, an event for a network study of cocktails: research, for once, with a garnish."
+  it: "Per la v1.X, FRS ha passato una giornata al Complexity Science Hub di Vienna. Venticinque talk da cinque minuti l'uno, in tre sessioni su reti, complessità economica e modellizzazione dei sistemi complessi, hanno riunito giovani ricercatori di CSH, CREF, IMT Lucca, CEU e non solo, e la giornata si è chiusa con una discussione di gruppo aperta. A Vienna abbiamo anche partecipato al Cocktail Project, un evento per uno studio di rete sui cocktail: ricerca, per una volta, con la guarnizione."
+- en: "The second edition of FRS brought together young researchers from CREF, IMT Lucca, and CSH Vienna for three days of network theory, economic complexity, social dynamics, and informal scientific exchange. Features included 5 senior talks, 30+ presentations, a complexity quiz, and a social dinner in San Lorenzo."
+  it: "La seconda edizione di FRS ha riunito giovani ricercatori di CREF, IMT Lucca e CSH Vienna per tre giorni di teoria delle reti, complessità economica, dinamiche sociali e scambio scientifico informale. In programma 5 talk di ricercatori senior, più di 30 presentazioni, un quiz sulla complessità e una cena sociale a San Lorenzo."
+- en: "For its summer edition, FRS joined the Lipari School “Complex networks: from socio-economic systems to biology and the brain” (27 July to 2 August 2025) and ran one of its days. On 29 July the young researchers took the stage: thirteen talks in three sessions, from the foundations of network science to biological, economic and social systems, and on to AI and large language models. The day closed with the Complexity Quiz, where the competition was taken almost as seriously as the science."
+  it: "Per la sua edizione estiva, FRS si è unita alla Lipari School “Complex networks: from socio-economic systems to biology and the brain” (dal 27 luglio al 2 agosto 2025) e ne ha curato una giornata. Il 29 luglio la scena è stata dei giovani ricercatori: tredici talk in tre sessioni, dai fondamenti della scienza delle reti ai sistemi biologici, economici e sociali, fino all'IA e ai large language model. La giornata si è chiusa con il Complexity Quiz, dove la gara è stata presa quasi sul serio quanto la scienza."
+- en: "A special edition, hosted by the University of Parma in collaboration with Il Pedale Veloce, ARCI circle of Parma. Besides meeting each other, we will hold a founding moment for something new: a more structured FRS entity, horizontal and cooperative. The details are still being worked out, in full fostering spirit."
+  it: "Un'edizione speciale, ospitata dall'Università di Parma in collaborazione con Il Pedale Veloce, circolo ARCI di Parma. Oltre a incontrarci, vivremo un momento fondativo per qualcosa di nuovo: un'entità FRS più strutturata, orizzontale e cooperativa. I dettagli sono ancora in via di definizione, in pieno spirito fostering."
+- { en: "Rooms", it: "Aule" }
+- en: "Wednesday 16 December: Room D. Thursday 17 and Friday 18 December: Room K10. Both rooms are in the Economics campus of the University of Parma, Via J. F. Kennedy 6, Parma."
+  it: "Mercoledì 16 dicembre: Aula D. Giovedì 17 e venerdì 18 dicembre: Aula K10. Entrambe le aule sono nel campus di Economia dell'Università di Parma, Via J. F. Kennedy 6, Parma."
+- { en: "Thanks", it: "Ringraziamenti" }
+- en: "The rooms are kindly provided by the [Department of Economics and Management](https://sea.unipr.it/en) and by the [PhD programme in Advanced Research in Economics and Management](https://corsi.unipr.it/en/scheda/phd-arem) of the University of Parma. We warmly thank them."
+  it: "Le aule sono gentilmente messe a disposizione dal [Dipartimento di Scienze Economiche e Aziendali](https://sea.unipr.it/en) e dal [dottorato in Advanced Research in Economics and Management](https://corsi.unipr.it/en/scheda/phd-arem) dell'Università di Parma. Li ringraziamo di cuore."
+- { en: "Participation", it: "Partecipazione" }
+- en: "The workshop is for PhD students and early postdocs in complex systems. Spots are limited and participation is confirmed on a first-come, first-served basis: the earlier you fill out the form, the better your chances. Others are placed on a waiting list."
+  it: "Il workshop è rivolto a dottorandi e postdoc a inizio carriera che lavorano sui sistemi complessi. I posti sono limitati e la partecipazione è confermata in ordine di arrivo: prima compili il modulo, più probabilità hai. Gli altri entrano in lista d'attesa."
+- { en: "Meals", it: "Pasti" }
+- en: "Meals and coffee breaks are provided at agreed prices at Il Pedale Veloce: about 80 € per person in total, paid on site meal by meal. You get a receipt for each meal, so you can claim them as mission expenses with your institution."
+  it: "Pasti e coffee break sono a prezzi convenzionati presso Il Pedale Veloce: circa 80 € a persona in totale, da pagare sul posto pasto per pasto. Per ogni pasto ricevi una ricevuta, così puoi chiederne il rimborso come spese di missione al tuo ente."
+
+# ---------- Programs: days, slots, notes
+- en: "The program is still taking shape: we are collecting proposals from participants for the open slots."
+  it: "Il programma è ancora in via di definizione: stiamo raccogliendo le proposte dei partecipanti per gli slot liberi."
+- { en: "Welcome and introductions", it: "Benvenuto e presentazioni" }
+- { en: "Keynote, talks and panel", it: "Keynote, talk e tavola rotonda" }
+- { en: "FRS founding assembly", it: "Assemblea fondativa di FRS" }
+- { en: "Room D, 14:00 to 18:00. Economics campus, Via J. F. Kennedy 6", it: "Aula D, dalle 14:00 alle 18:00. Campus di Economia, Via J. F. Kennedy 6" }
+- { en: "Room K10, 10:00 to 17:00. Economics campus, Via J. F. Kennedy 6", it: "Aula K10, dalle 10:00 alle 17:00. Campus di Economia, Via J. F. Kennedy 6" }
+- { en: "Room K10, 10:30 to 16:00. Economics campus, Via J. F. Kennedy 6", it: "Aula K10, dalle 10:30 alle 16:00. Campus di Economia, Via J. F. Kennedy 6" }
+- { en: "Opening", it: "Apertura" }
+- { en: "What is Fostering?", it: "Che cos'è Fostering?" }
+- { en: "Round of introductions", it: "Giro di presentazioni" }
+- { en: "Two minutes each: who you are and what you work on.", it: "Due minuti a testa: chi sei e di cosa ti occupi." }
+- { en: "Coffee break", it: "Coffee break" }
+- { en: "Coffee Break", it: "Coffee break" }
+- { en: "Break", it: "Pausa" }
+- { en: "Welcome coffee", it: "Caffè di benvenuto" }
+- { en: "Lunch", it: "Pranzo" }
+- { en: "Lunch Break", it: "Pausa pranzo" }
+- { en: "Lunch & Farewell", it: "Pranzo e saluti" }
+- { en: "Complexity quiz", it: "Quiz sulla complessità" }
+- { en: "Complexity Quiz", it: "Quiz sulla complessità" }
+- { en: "Quiz", it: "Quiz" }
+- { en: "Talk session I", it: "Sessione di talk I" }
+- { en: "Talk session II", it: "Sessione di talk II" }
+- { en: "Panel discussion", it: "Tavola rotonda" }
+- { en: "Panel Discussion", it: "Tavola rotonda" }
+- { en: "How do you use AI for research?", it: "Come usi l'IA per la ricerca?" }
+- { en: "Fostering association and manifesto", it: "Associazione Fostering e manifesto" }
+- { en: "Social tour and farewell", it: "Giro in compagnia e saluti" }
+- { en: "Introduction", it: "Introduzione" }
+- en: "Diego Garlaschelli (head of the NETWORKS research unit of IMT) and Luciano Pietronero (president of CREF)"
+  it: "Diego Garlaschelli (responsabile dell'unità di ricerca NETWORKS di IMT) e Luciano Pietronero (presidente del CREF)"
+- { en: "Morning Session", it: "Sessione del mattino" }
+- { en: "Midday Session", it: "Sessione di mezzogiorno" }
+- { en: "Afternoon Session", it: "Sessione del pomeriggio" }
+- { en: "Aperitivo", it: "Aperitivo" }
+- { en: "Meeting in Piazza San Francesco", it: "Ritrovo in Piazza San Francesco" }
+- { en: "Group Discussion", it: "Discussione di gruppo" }
+- { en: "Social Dinner", it: "Cena sociale" }
+- { en: "Antica Macelleria Ciberia Pucci", it: "Antica Macelleria Ciberia Pucci" }
+- { en: "Welcome", it: "Benvenuto" }
+- { en: "Networks", it: "Reti" }
+- { en: "Economic Complexity", it: "Complessità economica" }
+- { en: "Complex Systems Modelling", it: "Modellizzazione dei sistemi complessi" }
+- { en: "Opening Session", it: "Sessione di apertura" }
+- { en: "Opening Session - Day 2", it: "Sessione di apertura - Giorno 2" }
+- { en: "Opening Session - Final Day", it: "Sessione di apertura - Ultimo giorno" }
+- { en: "Network Theory Session", it: "Sessione di teoria delle reti" }
+- { en: "Network Applications Session", it: "Sessione sulle applicazioni delle reti" }
+- { en: "Economics Networks Session", it: "Sessione sulle reti economiche" }
+- { en: "Social and Innovation Dynamics Session", it: "Sessione su dinamiche sociali e dell'innovazione" }
+- { en: "Social Dinner at Osteria A Piedi Pari", it: "Cena sociale all'Osteria A Piedi Pari" }
+- { en: "San Lorenzo neighborhood", it: "Quartiere San Lorenzo" }
+- { en: "MUSEO CREF 1", it: "MUSEO CREF 1" }
+- { en: "MUSEO CREF 2", it: "MUSEO CREF 2" }
+- { en: "Closing Remarks", it: "Chiusura dei lavori" }
+- { en: "Foundational Methods in Network Science", it: "Metodi fondamentali della scienza delle reti" }
+- { en: "Applications in Biological, Economic & Social Systems", it: "Applicazioni a sistemi biologici, economici e sociali" }
+- { en: "Chair: Daniele Cirulli", it: "Chair: Daniele Cirulli" }
+- { en: "AI, LLMs & Emergent Behavior", it: "IA, LLM e comportamento emergente" }
+- { en: "Registration", it: "Registrazione" }
+- { en: "Opening Remarks and Welcome", it: "Apertura e benvenuto" }
+- { en: "Session 1", it: "Sessione 1" }
+- { en: "Session 2", it: "Sessione 2" }
+- { en: "Session 3", it: "Sessione 3" }
+- { en: "Session 4", it: "Sessione 4" }
+- { en: "Session 5", it: "Sessione 5" }
+- { en: "Network Theory and Structure", it: "Teoria e struttura delle reti" }
+- { en: "Network Dynamics and Synchronization", it: "Dinamica delle reti e sincronizzazione" }
+- { en: "Innovation, Evolution and Statistical Laws", it: "Innovazione, evoluzione e leggi statistiche" }
+- { en: "Socio-Economics and Urban Systems", it: "Socioeconomia e sistemi urbani" }
+- { en: "Real and Simulated Societies", it: "Società reali e simulate" }
+- { en: "Group Games", it: "Giochi di gruppo" }
+- { en: "Aperitivo, Dinner and Drinks in Lucca", it: "Aperitivo, cena e drink a Lucca" }
+- { en: "Conference Dinner", it: "Cena della conferenza" }
+- { en: "Group Activity", it: "Attività di gruppo" }

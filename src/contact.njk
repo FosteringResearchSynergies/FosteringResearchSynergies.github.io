@@ -1,26 +1,33 @@
 ---
 layout: base.njk
-title: Contact - Fostering Research Synergies
-permalink: /contact.html
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+  addAllPagesToCollections: true
+permalink: "{{ locale.prefix }}/contact.html"
+eleventyComputed:
+  title: "{{ 'Contact' | t(lang) }} - {{ site.name }}"
 footer:
   number: "04"
 ---
 {#- Contact: the team's texts from the old page, unchanged, without the emoji and the inline styles.
     Address, mailing list and contact form come from site.yml.
-    Styles: src/assets/css/pages.css. -#}
+    Styles: src/assets/css/pages.css.
+    One page per language (src/_data/locales.yml): the texts go through the filter "t". -#}
 {%- from "section-head.njk" import sectionHead -%}
 <div class="page-head">
     <div class="wrap">
-        <h1 class="page-title" id="page-title">Get in Touch</h1>
-        <p class="page-lede">We'd love to hear from you</p>
+        <h1 class="page-title" id="page-title">{{ "Get in Touch" | t(lang) }}</h1>
+        <p class="page-lede">{{ "We'd love to hear from you" | t(lang) }}</p>
     </div>
 </div>
 
 <section class="section section-flush-top" aria-labelledby="info-title">
     <div class="wrap">
-        {{ sectionHead("Contact Information", "info-title", "01") }}
+        {{ sectionHead("Contact Information" | t(lang), "info-title", "01") }}
         <div class="page-body">
-            <p class="page-text is-large">Have questions about our events, want to get involved, or need more information? Feel free to reach out to us!</p>
+            <p class="page-text is-large">{{ "Have questions about our events, want to get involved, or need more information? Feel free to reach out to us!" | t(lang) }}</p>
             <dl class="page-facts">
                 <div class="page-fact">
                     <dt class="label">Email</dt>
@@ -28,8 +35,8 @@ footer:
                 </div>
                 <!-- TODO(team): esistono account social reali? Se sì, aggiungere i link qui. -->
                 <div class="page-fact">
-                    <dt class="label">Mailing List</dt>
-                    <dd><a href="{{ site.mailing_list }}">Subscribe on Google Groups</a></dd>
+                    <dt class="label">{{ "Mailing list" | t(lang) }}</dt>
+                    <dd><a href="{{ site.mailing_list }}">{{ "Subscribe on Google Groups" | t(lang) }}</a></dd>
                 </div>
             </dl>
         </div>
@@ -38,18 +45,18 @@ footer:
 
 <section class="section section-flush-top" aria-labelledby="message-title">
     <div class="wrap">
-        {{ sectionHead("Send Us a Message", "message-title", "02") }}
+        {{ sectionHead("Send Us a Message" | t(lang), "message-title", "02") }}
         <div class="page-body">
-            <p class="page-text"><a href="{{ site.contact_form }}">Open the contact form</a> (Google Forms) or write to <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+            <p class="page-text"><a href="{{ site.contact_form }}">{{ "Open the contact form" | t(lang) }}</a> {{ "(Google Forms) or write to" | t(lang) }} <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
         </div>
     </div>
 </section>
 
 <section class="section section-flush-top" aria-labelledby="committee-title">
     <div class="wrap">
-        {{ sectionHead("Organizing Committee", "committee-title", "03") }}
+        {{ sectionHead("Organizing Committee" | t(lang), "committee-title", "03") }}
         <div class="page-body">
-            <p class="page-text">Our events are organized by a dedicated team of PhD students and postdocs. If you're interested in joining the organizing committee or have suggestions for future events, please reach out!</p>
+            <p class="page-text">{{ "Our events are organized by a dedicated team of PhD students and postdocs. If you're interested in joining the organizing committee or have suggestions for future events, please reach out!" | t(lang) }}</p>
         </div>
     </div>
 </section>

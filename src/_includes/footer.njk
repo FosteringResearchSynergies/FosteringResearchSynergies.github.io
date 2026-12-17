@@ -5,19 +5,19 @@
 {%- from "section-head.njk" import sectionHead -%}
 <footer class="site-footer surface-ink" aria-labelledby="footer-title">
     <div class="wrap">
-        {{ sectionHead("Contact", "footer-title", footer.number) }}
+        {{ sectionHead("Contact" | t(lang), "footer-title", footer.number) }}
         <dl class="footer-channels">
             <div class="footer-channel">
                 <dt class="label">Email</dt>
                 <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
             </div>
             <div class="footer-channel">
-                <dt class="label">Mailing list</dt>
-                <dd><a href="{{ site.mailing_list }}">Subscribe on Google Groups</a></dd>
+                <dt class="label">{{ "Mailing list" | t(lang) }}</dt>
+                <dd><a href="{{ site.mailing_list }}">{{ "Subscribe on Google Groups" | t(lang) }}</a></dd>
             </div>
             <div class="footer-channel">
-                <dt class="label">Message</dt>
-                <dd><a href="{{ site.contact_form }}">Write to us with the contact form</a></dd>
+                <dt class="label">{{ "Message" | t(lang) }}</dt>
+                <dd><a href="{{ site.contact_form }}">{{ "Write to us with the contact form" | t(lang) }}</a></dd>
             </div>
         </dl>
         <div class="footer-bar">
