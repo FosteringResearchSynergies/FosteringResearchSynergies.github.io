@@ -239,7 +239,8 @@
   links:
     call: null
     registration: "https://forms.gle/MvBCj4tg1aqQM1he8"
-  call_status: "Open"
+  # Call closed: from the organizer (17 December 2026).
+  call_status: "Closed"
   # The form collects expressions of interest; places are confirmed afterwards.
   registration_text: "Express your interest"
   funding: null
