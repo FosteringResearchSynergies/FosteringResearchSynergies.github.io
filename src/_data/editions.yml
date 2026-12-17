@@ -228,7 +228,7 @@
   # rebuilt on 17 December 2026 from docs/flyer/frs-2026-parma-flyer.tex with the final program.
   flyer:
     url: "/assets/documents/frs-2026-parma-flyer.pdf"
-    size: "88 KB"
+    size: "89 KB"
   # Cover illustration "FRS 26" (Piazza Duomo of Parma at sunset), from the organizer (3 December 2026).
   # Decorative: its only text, "FRS 26", repeats the title of the page, so the alt text is empty.
   cover:

@@ -66,19 +66,21 @@
 
 % Program slot: soft rule, start time, title and optional note
 \newcommand\slot[3]{%
-  \hr{rulesoft}{0.5pt}\vspace{1.3mm}
+  \hr{rulesoft}{0.5pt}\vspace{1.1mm}
   \noindent\begin{minipage}[t]{11mm}\color{accent}\timefont\fontsize{8.2}{10.4}\selectfont #1\end{minipage}%
   \begin{minipage}[t]{\dimexpr\linewidth-11mm\relax}\raggedright
     {\color{ink}\textmed\fontsize{8.6}{10.4}\selectfont #2\par}%
     \if\relax\detokenize{#3}\relax\else
       \vspace{0.5mm}{\color{ink2}\fontsize{7.6}{9.4}\selectfont #3\par}\fi
-  \end{minipage}\par\vspace{1.4mm}}
+  \end{minipage}\par\vspace{1.1mm}}
+% Talk in the note of a slot: speaker in ink, then the title; one paragraph per talk
+\newcommand\talk[2]{{\color{ink}\textmed #1}\hspace{0.45em}#2\par\vspace{0.5mm}}
 % Break: same row, muted
 \newcommand\brk[2]{%
-  \hr{rulesoft}{0.5pt}\vspace{1.3mm}
+  \hr{rulesoft}{0.5pt}\vspace{1.1mm}
   \noindent\begin{minipage}[t]{11mm}\color{ink2}\timefont\fontsize{8.2}{10.4}\selectfont #1\end{minipage}%
   \begin{minipage}[t]{\dimexpr\linewidth-11mm\relax}\raggedright
-    {\color{ink2}\fontsize{8.6}{10.4}\selectfont #2\par}\end{minipage}\par\vspace{1.4mm}}
+    {\color{ink2}\fontsize{8.6}{10.4}\selectfont #2\par}\end{minipage}\par\vspace{1.1mm}}
 
 % Practical info block
 \newcommand\info[3]{%
@@ -97,8 +99,8 @@
   \coordinate (tl) at (current page.north west);
   \def\mx{14mm}      % side margin
   \def\tw{182mm}     % text width
-  \def\bandtop{86mm}  % top of the blue band
-  \def\bandbot{123mm} % bottom of the blue band
+  \def\bandtop{67mm}  % top of the blue band
+  \def\bandbot{102mm} % bottom of the blue band
 
   % ---------------------------------------------------------------- header
   \node[anchor=base west,text=ink] at ($(tl)+(\mx,-13mm)$)
@@ -108,10 +110,11 @@
   \draw[rulesoft,line width=0.5pt] ($(tl)+(\mx,-18mm)$) -- ++(\tw,0);
 
   % ---------------------------------------------------------------- hero, as on the home page
-  \foreach \y/\initial/\rest in {-40.5/F/ostering, -58.3/R/esearch, -76.1/S/ynergies}
-    \node[anchor=base west,text=ink] at ($(tl)+(\mx-0.8mm,\y mm)$)
-      {\dispbold\fontsize{56}{56}\selectfont{\color{accent}\initial}\rest};
-  \node[anchor=base west] at ($(tl)+(\mx+112mm,-76.1mm)$) {%
+  % (smaller than on the first flyer, to make room for the titles of the talks)
+  \foreach \y/\initial/\rest in {-34.5/F/ostering, -47.1/R/esearch, -59.7/S/ynergies}
+    \node[anchor=base west,text=ink] at ($(tl)+(\mx-0.6mm,\y mm)$)
+      {\dispbold\fontsize{40}{40}\selectfont{\color{accent}\initial}\rest};
+  \node[anchor=base west] at ($(tl)+(\mx+112mm,-59.7mm)$) {%
     \begin{minipage}[b]{70mm}\color{ink}\dispmed\fontsize{11.5}{14.6}\selectfont\raggedright
       An informal association of PhD students and postdoctoral researchers fostering
       collaboration and knowledge exchange through workshops and conferences.\par
@@ -128,35 +131,42 @@
       {\color{onaccent2}\fontsize{8.4}{10}\selectfont Economics campus, Via J.\,F. Kennedy 6, Parma}}};
 
   % ---------------------------------------------------------------- lede
-  \node[anchor=north west,text width=150mm,text=ink] at ($(tl)+(\mx,-131mm)$) {%
+  \node[anchor=north west,text width=150mm,text=ink] at ($(tl)+(\mx,-109mm)$) {%
     \dispmed\fontsize{12.6}{16}\selectfont\raggedright
     This edition is hosted by the University of Parma with Il Pedale Veloce,\newline
     ARCI circle of Parma. Three days to meet, share our research and lay the
     foundations of a more structured FRS entity, horizontal and cooperative.\par};
 
   % ---------------------------------------------------------------- program
-  \node[anchor=north west,text width=\tw] at ($(tl)+(\mx,-149mm)$)
+  \node[anchor=north west,text width=\tw] at ($(tl)+(\mx,-127mm)$)
     {\sectionhead{01}{Program}};
 
-  \node[anchor=north west] at ($(tl)+(\mx,-161mm)$) {%
-    \begin{minipage}[t]{56mm}
+  % Thursday has the titles of the talks, so its column is the wide one
+  \node[anchor=north west] at ($(tl)+(\mx,-138.2mm)$) {%
+    \begin{minipage}[t]{44mm}
       \dayhead{Wed 16 Dec}{Welcome and introductions}{Room D}{14:00 to 18:00}
       \slot{14:00}{Opening}{What is Fostering?}
       \slot{14:30}{Round of introductions}{Two minutes each: who you are and what you work on}
       \brk{16:00}{Coffee break}
       \slot{16:30}{Complexity quiz}{}
-    \end{minipage}\hspace{7mm}%
-    \begin{minipage}[t]{56mm}
+    \end{minipage}\hspace{5mm}%
+    \begin{minipage}[t]{90mm}
       \dayhead{Thu 17 Dec}{Keynote, talks and panel}{Room K10}{10:00 to 17:00}
-      \slot{10:00}{Keynote}{Christian Keup: Towards a physics of feature learning in neural networks}
+      \slot{10:00}{Keynote}{%
+        \talk{Christian Keup}{Towards a physics of feature learning in neural networks}}
       \brk{10:45}{Coffee break}
-      \slot{11:15}{Talk session I}{Fessina, Maggioni}
+      \slot{11:15}{Talk session I}{%
+        \talk{Massimiliano Fessina}{Does academic background give startups a competitive edge?}
+        \talk{Edoardo Maggioni}{Beyond direct retweet: multi-step pathways in Italian COVID-19 twitter}}
       \brk{12:30}{Lunch}
-      \slot{14:00}{Talk session II}{Bellina, Bova, Massimo}
+      \slot{14:00}{Talk session II}{%
+        \talk{Alessandro Bellina}{Social simulations with AI agents: How they behave, and how to make them realistic}
+        \talk{Nicholas Bova}{Weighted-to-weighted projection of bipartite networks}
+        \talk{Mario Massimo}{Agentic AI for enhancing complex models usability}}
       \slot{15:00}{Panel discussion}{How do you use AI for research?}
       \brk{16:30}{Coffee break}
-    \end{minipage}\hspace{7mm}%
-    \begin{minipage}[t]{56mm}
+    \end{minipage}\hspace{5mm}%
+    \begin{minipage}[t]{38mm}
       \dayhead{Fri 18 Dec}{FRS founding assembly}{Room K10}{10:30 to 16:00}
       \brk{10:30}{Welcome coffee}
       \slot{11:00}{Panel discussion}{Fostering association and manifesto}
@@ -168,10 +178,10 @@
     \end{minipage}};
 
   % ---------------------------------------------------------------- practical info
-  \node[anchor=north west,text width=\tw] at ($(tl)+(\mx,-239mm)$)
+  \node[anchor=north west,text width=\tw] at ($(tl)+(\mx,-240mm)$)
     {\sectionhead{02}{Practical info}};
 
-  \node[anchor=north west] at ($(tl)+(\mx,-251.5mm)$) {%
+  \node[anchor=north west] at ($(tl)+(\mx,-252mm)$) {%
     \info{48mm}{Venue}{Economics campus, University of Parma, Via J.\,F. Kennedy 6.
       Room D on Wednesday, Room K10 on Thursday and Friday.}\hspace{5mm}%
     \info{48mm}{Participation}{Aimed at PhD students and early postdocs in complex systems.
@@ -181,7 +191,7 @@
     \begin{minipage}[t]{23mm}
       \hr{ink}{0.5pt}\vspace{2.2mm}
       {\color{ink2}\lbl{Website}}\par\vspace{1.6mm}
-      \href{\siteurl}{\color{ink}\qrcode[height=17mm]{\siteurl}}
+      \href{\siteurl}{\color{ink}\qrcode[height=15.5mm]{\siteurl}}
     \end{minipage}};
 
   % ---------------------------------------------------------------- institutions and footer
