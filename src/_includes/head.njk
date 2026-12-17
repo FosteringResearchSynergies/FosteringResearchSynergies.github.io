@@ -4,11 +4,13 @@
     loaded after main.css); redirect_to (optional, the layout "redirect": the new address of a page that
     moved); noindex (optional: a page kept out of search engines, such as the 404). The home also carries
     the Google Search Console verification tag (site.google_site_verification). The icons are in
-    src/assets/icons/, with /favicon.ico for the browsers that ask for it at the root. The font of the titles is preloaded: the home title is set in it and is the largest element
+    src/assets/icons/, with /favicon.ico for the browsers that ask for it at the root. The theme script (assets/js/theme.js) is loaded
+    here, not deferred: it applies a saved theme before the page is painted. The font of the titles is preloaded: the home title is set in it and is the largest element
     of the page. -#}
 {%- set canonicalUrl = (redirect_to or page.url) | canonical(site.url) %}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <title>{{ title }}</title>
 {%- if redirect_to %}
 <meta http-equiv="refresh" content="0; url={{ redirect_to }}">
@@ -19,10 +21,19 @@
 {%- if description %}
 <meta name="description" content="{{ description }}">
 {%- endif %}
-{%- if page.url == "/" and site.google_site_verification %}
+{%- if (page.url | baseUrl) == "/" and site.google_site_verification %}
 <meta name="google-site-verification" content="{{ site.google_site_verification }}">
 {%- endif %}
 <link rel="canonical" href="{{ canonicalUrl }}">
+{#- The same page in each language, for search engines; the pages without an Italian version (404, the
+    redirects of the old addresses) have none. #}
+{%- if not (redirect_to or noindex) %}
+{%- set basePath = page.url | baseUrl %}
+{%- for other in locales %}
+<link rel="alternate" hreflang="{{ other.code }}" href="{{ basePath | localeUrl(other.code) | canonical(site.url) }}">
+{%- endfor %}
+<link rel="alternate" hreflang="x-default" href="{{ basePath | canonical(site.url) }}">
+{%- endif %}
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ title }}">
 <meta property="og:type" content="website">
@@ -31,13 +42,13 @@
 <meta property="og:description" content="{{ description }}">
 {%- endif %}
 {%- if structured_data %}
-{%- set home = site.url + "/" %}
+{%- set home = "/" | localeUrl(lang) | canonical(site.url) %}
 {%- set ld = {
     "@context": "https://schema.org",
     "@graph": [
         { "@type": "WebSite", "@id": home + "#website", "name": site.name, "alternateName": site.short_name, "url": home },
         { "@type": "Organization", "@id": home + "#organization", "name": site.name, "alternateName": site.short_name,
-          "url": home, "email": site.email, "description": site.description }
+          "url": home, "email": site.email, "description": site.description | t(lang) }
     ]
 } %}
 <script type="application/ld+json">{{ ld | dump | safe }}</script>
@@ -47,6 +58,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css">
+<script src="/assets/js/theme.js"></script>
 {%- for href in stylesheets %}
 <link rel="stylesheet" href="{{ href }}">
 {%- endfor %}

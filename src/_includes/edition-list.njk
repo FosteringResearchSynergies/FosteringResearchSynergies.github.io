@@ -6,41 +6,42 @@
     {% from "edition-list.njk" import editionList %}
     {{ editionList(editions) }}       city headings h3, under the h2 of a section (home)
     {{ editionList(editions, 2) }}    city headings h2, right under the h1 of the page (archive)
+    {{ editionList(editions, 2, lang) }}   in the language of the page (labels, dates, links)
 
   Details shown when known: name, dates (TBA for the next edition), host, venue.
 -#}
-{%- macro editionList(editions, level) -%}
+{%- macro editionList(editions, level, lang) -%}
 {%- from "placeholder.njk" import placeholder -%}
 {%- set h = "h" ~ (level or 3) %}
-<div class="edition-cols label" aria-hidden="true"><span>Edition</span><span>City</span><span>Details</span><span>Year</span></div>
+<div class="edition-cols label" aria-hidden="true"><span>{{ "Edition" | t(lang) }}</span><span>{{ "City" | t(lang) }}</span><span>{{ "Details" | t(lang) }}</span><span>{{ "Year" | t(lang) }}</span></div>
 <ol class="edition-list">
     {%- for edition in editions %}
     {%- set isNext = edition.status == "upcoming" %}
     {%- set showDates = edition.dates.start or isNext %}
     <li class="edition{% if isNext %} is-next{% endif %}">
         {%- if isNext or edition.version %}
-        <p class="edition-tag">{{ "Next" if isNext else edition.version }}</p>
+        <p class="edition-tag">{{ ("Next" | t(lang)) if isNext else edition.version }}</p>
         {%- else %}
         <p class="edition-tag" aria-hidden="true"></p>
         {%- endif %}
-        <{{ h }} class="edition-city"><a class="edition-link" href="/editions/{{ edition.slug }}/"><span class="edition-city-name chars-{{ edition.city | fitChars }}">{{ edition.city or placeholder("tba") }}</span>{% if edition.year %}<span class="visually-hidden"> {{ edition.year }}</span>{% endif %}</a></{{ h }}>
+        <{{ h }} class="edition-city"><a class="edition-link" href="{{ ("/editions/" ~ edition.slug ~ "/") | localeUrl(lang) }}"><span class="edition-city-name chars-{{ edition.city | t(lang) | fitChars }}">{{ (edition.city | t(lang)) or placeholder("tba", null, null, lang) }}</span>{% if edition.year %}<span class="visually-hidden"> {{ edition.year }}</span>{% endif %}</a></{{ h }}>
         {%- if edition.name or showDates or edition.host or edition.venue.name %}
         <dl class="edition-info">
             {%- if edition.name %}
-            <dt class="label">Name</dt><dd>{{ edition.name }}</dd>
+            <dt class="label">{{ "Name" | t(lang) }}</dt><dd>{{ edition.name }}</dd>
             {%- endif %}
             {%- if showDates %}
-            <dt class="label">Dates</dt><dd>{% if edition.dates.start %}{{ edition.dates.start | dateRange(edition.dates.end) }}{% else %}{{ placeholder("tba") }}{% endif %}</dd>
+            <dt class="label">{{ "Dates" | t(lang) }}</dt><dd>{% if edition.dates.start %}{{ edition.dates.start | dateRange(edition.dates.end, lang) }}{% else %}{{ placeholder("tba", null, null, lang) }}{% endif %}</dd>
             {%- endif %}
             {%- if edition.host %}
-            <dt class="label">Host</dt><dd>{{ edition.host }}</dd>
+            <dt class="label">{{ "Host" | t(lang) }}</dt><dd>{{ edition.host | t(lang) }}</dd>
             {%- endif %}
             {%- if edition.venue.name %}
-            <dt class="label">Venue</dt><dd>{{ edition.venue.name }}</dd>
+            <dt class="label">{{ "Venue" | t(lang) }}</dt><dd>{{ edition.venue.name | t(lang) }}</dd>
             {%- endif %}
         </dl>
         {%- endif %}
-        <p class="edition-year"><span class="visually-hidden">Year: </span>{{ edition.year or placeholder("tba") }}</p>
+        <p class="edition-year"><span class="visually-hidden">{{ "Year" | t(lang) }}: </span>{{ edition.year or placeholder("tba", null, null, lang) }}</p>
     </li>
     {%- endfor %}
 </ol>

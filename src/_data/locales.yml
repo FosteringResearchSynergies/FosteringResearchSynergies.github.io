@@ -1,0 +1,12 @@
+# Languages of the site, in the order of the language link of the header. Every page is generated once per
+# entry (src/src.11tydata.js): English at the root, Italian under /it/. Keys: code (the lang attribute),
+# prefix (start of the address, "" for the root), name (in the language itself), short (the visible link).
+# The Italian texts are in translations.yml.
+- code: "en"
+  prefix: ""
+  name: "English"
+  short: "EN"
+- code: "it"
+  prefix: "/it"
+  name: "Italiano"
+  short: "IT"

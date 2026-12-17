@@ -224,10 +224,11 @@
       text: "Meals and coffee breaks are provided at agreed prices at Il Pedale Veloce: about 80 € per person in total, paid on site meal by meal. You get a receipt for each meal, so you can claim them as mission expenses with your institution."
   report: null
   report_closing: null
-  # Flyer of the edition by the team (PDF of 8 December 2026, from the organizer on 10 December 2026).
+  # Flyer of the edition by the team (PDF of 8 December 2026, from the organizer on 10 December 2026),
+  # rebuilt on 17 December 2026 from docs/flyer/frs-2026-parma-flyer.tex with the final program.
   flyer:
     url: "/assets/documents/frs-2026-parma-flyer.pdf"
-    size: "63 KB"
+    size: "89 KB"
   # Cover illustration "FRS 26" (Piazza Duomo of Parma at sunset), from the organizer (3 December 2026).
   # Decorative: its only text, "FRS 26", repeats the title of the page, so the alt text is empty.
   cover:
@@ -239,7 +240,8 @@
   links:
     call: null
     registration: "https://forms.gle/MvBCj4tg1aqQM1he8"
-  call_status: "Open"
+  # Call closed: from the organizer (17 December 2026).
+  call_status: "Closed"
   # The form collects expressions of interest; places are confirmed afterwards.
   registration_text: "Express your interest"
   funding: null

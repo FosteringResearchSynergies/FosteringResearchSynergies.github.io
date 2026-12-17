@@ -1,19 +1,25 @@
 ---
 layout: base.njk
-title: Editions - Fostering Research Synergies
-permalink: /editions/index.html
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+  addAllPagesToCollections: true
+permalink: "{{ locale.prefix }}/editions/index.html"
+eleventyComputed:
+  title: "{{ 'Editions' | t(lang) }} - {{ site.name }}"
 ---
 {#- Archive of the editions, from src/_data/editions.yml: the list of the home (include
     edition-list.njk), each city a link to the page of its edition. -#}
 {%- from "edition-list.njk" import editionList -%}
 <div class="page-head">
     <div class="wrap">
-        <h1 class="page-title" id="page-title">Editions</h1>
+        <h1 class="page-title" id="page-title">{{ "Editions" | t(lang) }}</h1>
     </div>
 </div>
 
 <section class="section section-flush-top" aria-labelledby="page-title">
     <div class="wrap">
-        {{ editionList(editions, 2) }}
+        {{ editionList(editions, 2, lang) }}
     </div>
 </section>

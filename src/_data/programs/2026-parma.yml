@@ -1,8 +1,11 @@
 # Program of v4.0 Parma (2026). Keys: see _example.yml. Source: the edition flyer by the team
 # ("FRS 2026 Parma", PDF of 8 December 2026, from the organizer on 10 December 2026), also published at
 # /assets/documents/frs-2026-parma-flyer.pdf. The flyer gives only the start of each slot and the time span
-# of each day: slots have no end time. Speakers of the talks are written as in the flyer (surnames).
-note: "The program is still taking shape: we are collecting proposals from participants for the open slots."
+# of each day: slots have no end time. Speakers and titles of the keynote and of the talks of 17 December:
+# from the organizer (17 December 2026); the flyer was rebuilt to match (source:
+# docs/flyer/frs-2026-parma-flyer.tex).
+# The program is complete (organizer, 17 December 2026): the note on the open slots is gone.
+note: null
 days:
   - date: "2026-12-16"
     title: "Welcome and introductions"
@@ -47,7 +50,7 @@ days:
       - start: "10:00"
         end: null
         type: keynote
-        title: null
+        title: "Towards a physics of feature learning in neural networks"
         theme: null
         speakers:
           - name: "Christian Keup"
@@ -69,12 +72,10 @@ days:
         theme: null
         speakers: []
         talks:
-          - speaker: "Fessina"
-            title: null
-          - speaker: "Barbieri"
-            title: null
-          - speaker: null
-            title: null
+          - speaker: "Massimiliano Fessina"
+            title: "Does academic background give startups a competitive edge?"
+          - speaker: "Edoardo Maggioni"
+            title: "Beyond direct retweet: multi-step pathways in Italian COVID-19 twitter"
         note: null
       - start: "12:30"
         end: null
@@ -91,12 +92,12 @@ days:
         theme: null
         speakers: []
         talks:
-          - speaker: "Mario"
-            title: null
-          - speaker: "Baroni"
-            title: null
-          - speaker: "Bova"
-            title: null
+          - speaker: "Alessandro Bellina"
+            title: "Social simulations with AI agents: How they behave, and how to make them realistic"
+          - speaker: "Nicholas Bova"
+            title: "Weighted-to-weighted projection of bipartite networks"
+          - speaker: "Mario Massimo"
+            title: "Agentic AI for enhancing complex models usability"
         note: null
       - start: "15:00"
         end: null

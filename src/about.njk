@@ -1,46 +1,53 @@
 ---
 layout: base.njk
-title: About - Fostering Research Synergies
-permalink: /about.html
+pagination:
+  data: locales
+  size: 1
+  alias: locale
+  addAllPagesToCollections: true
+permalink: "{{ locale.prefix }}/about.html"
+eleventyComputed:
+  title: "{{ 'About' | t(lang) }} - {{ site.name }}"
 footer:
   number: "05"
 ---
 {#- About: the team's texts from the old page, unchanged, without the emoji of the three cards and the
-    inline styles. Four numbered sections, then the footer (05). Styles: src/assets/css/pages.css. -#}
+    inline styles. Four numbered sections, then the footer (05). Styles: src/assets/css/pages.css.
+    One page per language (src/_data/locales.yml): the texts go through the filter "t". -#}
 {%- from "section-head.njk" import sectionHead -%}
 <div class="page-head">
     <div class="wrap">
-        <h1 class="page-title" id="page-title">About Our Network</h1>
-        <p class="page-lede">Building bridges in early-career research</p>
+        <h1 class="page-title" id="page-title">{{ "About Our Network" | t(lang) }}</h1>
+        <p class="page-lede">{{ "Building bridges in early-career research" | t(lang) }}</p>
     </div>
 </div>
 
 <section class="section section-flush-top" aria-labelledby="mission-title">
     <div class="wrap">
-        {{ sectionHead("Our Mission", "mission-title", "01") }}
+        {{ sectionHead("Our Mission" | t(lang), "mission-title", "01") }}
         <div class="page-body">
-            <p class="page-text is-large">Fostering Research Synergies is an informal association dedicated to fostering collaboration, knowledge sharing, and professional development among early-career researchers. We believe that bringing together talented PhD students and postdoctoral researchers creates opportunities for meaningful scientific exchange and lasting professional relationships.</p>
+            <p class="page-text is-large">{{ "Fostering Research Synergies is an informal association dedicated to fostering collaboration, knowledge sharing, and professional development among early-career researchers. We believe that bringing together talented PhD students and postdoctoral researchers creates opportunities for meaningful scientific exchange and lasting professional relationships." | t(lang) }}</p>
         </div>
     </div>
 </section>
 
 <section class="section section-flush-top" aria-labelledby="what-title">
     <div class="wrap">
-        {{ sectionHead("What We Do", "what-title", "02") }}
+        {{ sectionHead("What We Do" | t(lang), "what-title", "02") }}
         <div class="page-body">
-            <p class="page-text">We organize small-scale workshops and conferences <span class="nowrap">1-2</span> times per year, carefully designed to:</p>
+            <p class="page-text">{{ 'We organize small-scale workshops and conferences <span class="nowrap">1-2</span> times per year, carefully designed to:' | t(lang) | safe }}</p>
             <ul class="point-list page-points">
                 <li class="point">
-                    <h3 class="point-title">Share Research</h3>
-                    <p class="point-text">Provide a supportive environment for presenting research findings and receiving constructive feedback from peers.</p>
+                    <h3 class="point-title">{{ "Share Research" | t(lang) }}</h3>
+                    <p class="point-text">{{ "Provide a supportive environment for presenting research findings and receiving constructive feedback from peers." | t(lang) }}</p>
                 </li>
                 <li class="point">
-                    <h3 class="point-title">Network &amp; Collaborate</h3>
-                    <p class="point-text">Create opportunities for interdisciplinary connections that can lead to future collaborations.</p>
+                    <h3 class="point-title">{{ "Network & Collaborate" | t(lang) }}</h3>
+                    <p class="point-text">{{ "Create opportunities for interdisciplinary connections that can lead to future collaborations." | t(lang) }}</p>
                 </li>
                 <li class="point">
-                    <h3 class="point-title">Learn &amp; Grow</h3>
-                    <p class="point-text">Offer workshops, keynote talks, and panel discussions on topics relevant to early-career researchers.</p>
+                    <h3 class="point-title">{{ "Learn & Grow" | t(lang) }}</h3>
+                    <p class="point-text">{{ "Offer workshops, keynote talks, and panel discussions on topics relevant to early-career researchers." | t(lang) }}</p>
                 </li>
             </ul>
         </div>
@@ -49,24 +56,24 @@ footer:
 
 <section class="section section-flush-top" aria-labelledby="community-title">
     <div class="wrap">
-        {{ sectionHead("Our Community", "community-title", "03") }}
+        {{ sectionHead("Our Community" | t(lang), "community-title", "03") }}
         <div class="page-body">
-            <p class="page-text">Our network brings together researchers from diverse backgrounds and disciplines. Whether you're working in natural sciences, engineering, social sciences, or humanities, you'll find a welcoming community of peers who share your passion for research and discovery.</p>
+            <p class="page-text">{{ "Our network brings together researchers from diverse backgrounds and disciplines. Whether you're working in natural sciences, engineering, social sciences, or humanities, you'll find a welcoming community of peers who share your passion for research and discovery." | t(lang) }}</p>
         </div>
     </div>
 </section>
 
 <section class="section section-flush-top" aria-labelledby="involved-title">
     <div class="wrap">
-        {{ sectionHead("Get Involved", "involved-title", "04") }}
+        {{ sectionHead("Get Involved" | t(lang), "involved-title", "04") }}
         <div class="page-body">
-            <p class="page-text">There are several ways to participate in our community:</p>
+            <p class="page-text">{{ "There are several ways to participate in our community:" | t(lang) }}</p>
             <ul class="page-list">
-                <li>Attend our workshops and conferences</li>
-                <li>Present your research through talks or posters</li>
-                <li>Join our organizing committee</li>
-                <li>Help spread the word about our events</li>
-                <li>Suggest topics or speakers for future events</li>
+                <li>{{ "Attend our workshops and conferences" | t(lang) }}</li>
+                <li>{{ "Present your research through talks or posters" | t(lang) }}</li>
+                <li>{{ "Join our organizing committee" | t(lang) }}</li>
+                <li>{{ "Help spread the word about our events" | t(lang) }}</li>
+                <li>{{ "Suggest topics or speakers for future events" | t(lang) }}</li>
             </ul>
         </div>
     </div>
@@ -76,10 +83,10 @@ footer:
     <div class="wrap">
         <div class="page-body">
             <div>
-                <h2 class="page-callout-title" id="join-title">Join the Fostering Movement!</h2>
-                <p class="page-text">Interested in future editions? Want to become an organizer? Have ideas to share?</p>
+                <h2 class="page-callout-title" id="join-title">{{ "Join the Fostering Movement!" | t(lang) }}</h2>
+                <p class="page-text">{{ "Interested in future editions? Want to become an organizer? Have ideas to share?" | t(lang) }}</p>
                 <p class="page-callout-email"><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-                <p class="page-note">Because the best workshops are built by the community, for the community.</p>
+                <p class="page-note">{{ "Because the best workshops are built by the community, for the community." | t(lang) }}</p>
             </div>
         </div>
     </div>

@@ -9,23 +9,26 @@
   Day headings are h3: the macro goes under the h2 of a Program section. Values are printed as
   published; a missing time or title is a TBA placeholder. The type of a keynote is written out
   ("Keynote"), not only shown by the colour. The note of the program (a draft, for instance) comes before
-  the days, the note of a day under its heading.
+  the days, the note of a day under its heading. Second argument (optional): the language of the page;
+  labels, dates and the texts of the team are shown in it, titles of talks and keynotes as published.
 -#}
-{%- macro programDays(program) -%}
+{%- macro programDays(program, lang) -%}
+{#- Titles of talks and keynotes stay as published: on a page in another language they are marked as English #}
+{%- set asPublished = ' lang="en"' if lang and lang != "en" else "" %}
 {%- from "placeholder.njk" import placeholder -%}
 {%- if program.note %}
-<p class="program-note">{{ program.note }}</p>
+<p class="program-note">{{ program.note | t(lang) }}</p>
 {%- endif %}
 {%- for day in program.days %}
 {%- set dayId = "day-" ~ (day.date or loop.index) %}
 <section class="program-table-day" id="{{ dayId }}" aria-labelledby="{{ dayId }}-title">
-    <h3 class="program-table-heading" id="{{ dayId }}-title">{% if day.date %}<time datetime="{{ day.date }}">{{ day.date | dayDate }}</time>{% else %}Day {{ loop.index }}{% endif %}{% if day.title %} · {{ day.title }}{% endif %}</h3>
+    <h3 class="program-table-heading" id="{{ dayId }}-title">{% if day.date %}<time datetime="{{ day.date }}">{{ day.date | dayDate(lang) }}</time>{% else %}{{ "Day" | t(lang) }} {{ loop.index }}{% endif %}{% if day.title %} · {{ day.title | t(lang) }}{% endif %}</h3>
     {%- if day.note %}
-    <p class="program-table-day-note">{{ day.note }}</p>
+    <p class="program-table-day-note">{{ day.note | t(lang) }}</p>
     {%- endif %}
     <table class="program-table">
         <thead>
-            <tr><th scope="col">Time</th><th scope="col">Session</th></tr>
+            <tr><th scope="col">{{ "Time" | t(lang) }}</th><th scope="col">{{ "Session" | t(lang) }}</th></tr>
         </thead>
         <tbody>
             {%- for slot in day.slots %}
@@ -34,36 +37,40 @@
             {%- set slotId = dayId ~ "-" ~ (slot.start | replace(":", "") if slot.start else "slot") %}
             {%- if not slot.start or (previous and previous.start == slot.start) %}{% set slotId = slotId ~ "-" ~ loop.index %}{% endif %}
             <tr id="{{ slotId }}" data-type="{{ slot.type or 'other' }}">
-                <th scope="row" class="program-table-time">{% if slot.start %}<time>{{ slot.start }}</time>{% if slot.end %}–<time>{{ slot.end }}</time>{% endif %}{% else %}{{ placeholder("tba") }}{% endif %}</th>
+                <th scope="row" class="program-table-time">{% if slot.start %}<time>{{ slot.start }}</time>{% if slot.end %}–<time>{{ slot.end }}</time>{% endif %}{% else %}{{ placeholder("tba", null, null, lang) }}{% endif %}</th>
                 <td>
                     {%- if slot.type == "keynote" %}
                     <p class="label">Keynote</p>
                     {%- endif %}
-                    <p class="program-table-title">{{ slot.title or placeholder("tba") }}</p>
+                    {%- if slot.type in ["keynote", "talk"] %}
+                    <p class="program-table-title"{{ asPublished | safe if slot.title }}>{{ slot.title or placeholder("tba", null, null, lang) }}</p>
+                    {%- else %}
+                    <p class="program-table-title">{{ (slot.title | t(lang)) or placeholder("tba", null, null, lang) }}</p>
+                    {%- endif %}
                     {%- if slot.theme %}
-                    <p class="program-table-theme">{{ slot.theme }}</p>
+                    <p class="program-table-theme">{{ slot.theme | t(lang) }}</p>
                     {%- endif %}
                     {%- for speaker in slot.speakers %}
-                    <p><span class="program-table-speaker">{{ speaker.name or placeholder("tba", "Speaker") }}</span>{% if speaker.affiliation %}, {{ speaker.affiliation }}{% endif %}</p>
+                    <p><span class="program-table-speaker">{{ speaker.name or placeholder("tba", "Speaker" | t(lang), null, lang) }}</span>{% if speaker.affiliation %}, {{ speaker.affiliation | t(lang) }}{% endif %}</p>
                     {%- endfor %}
                     {%- if slot.talks and slot.talks.length %}
                     {#- Only speakers, no titles yet: one light line of names ("Fessina, Barbieri, TBA") #}
                     {%- if not (slot.talks | selectattr("title") | length) %}
                     <ol class="program-table-talks is-names">
                         {%- for talk in slot.talks %}
-                        <li>{{ talk.speaker or placeholder("tba") }}</li>
+                        <li>{{ talk.speaker or placeholder("tba", null, null, lang) }}</li>
                         {%- endfor %}
                     </ol>
                     {%- else %}
                     <ol class="program-table-talks">
                         {%- for talk in slot.talks %}
-                        <li>{% if talk.speaker %}<span class="program-table-speaker">{{ talk.speaker }}</span>{% if talk.title %} – {% endif %}{% elif not talk.title %}{{ placeholder("tba", "Speaker") }}{% endif %}{{ talk.title }}</li>
+                        <li>{% if talk.speaker %}<span class="program-table-speaker">{{ talk.speaker }}</span>{% if talk.title %} – {% endif %}{% elif not talk.title %}{{ placeholder("tba", "Speaker" | t(lang), null, lang) }}{% endif %}{% if talk.title %}<span{{ asPublished | safe }}>{{ talk.title }}</span>{% endif %}</li>
                         {%- endfor %}
                     </ol>
                     {%- endif %}
                     {%- endif %}
                     {%- if slot.note %}
-                    <p class="program-table-note">{{ slot.note }}</p>
+                    <p class="program-table-note">{{ slot.note | t(lang) }}</p>
                     {%- endif %}
                 </td>
             </tr>

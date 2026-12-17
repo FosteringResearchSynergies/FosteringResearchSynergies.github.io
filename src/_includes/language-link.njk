@@ -1,0 +1,9 @@
+{#- Link to the same page in the other language (src/_data/locales.yml): "IT" on an English page, "EN" on
+    an Italian one, with the name of the language for screen readers. The pages without an Italian version
+    (404, the redirects of the old addresses) link to the home in that language. -#}
+{%- set basePath = "/" if (redirect_to or noindex) else (page.url | baseUrl) %}
+{%- for other in locales %}
+{%- if other.code != lang %}
+<a class="language-link" href="{{ basePath | localeUrl(other.code) }}" hreflang="{{ other.code }}" lang="{{ other.code }}"><span aria-hidden="true">{{ other.short }}</span><span class="visually-hidden">{{ other.name }}</span></a>
+{%- endif %}
+{%- endfor %}

@@ -1,0 +1,8 @@
+{#- Theme button: switches between the light and the dark theme (tokens.css) and remembers the choice in
+    the browser. It works with assets/js/theme.js, loaded in the head; without JavaScript the button is
+    hidden and the page follows the system setting. Both labels are in the HTML and the CSS shows the theme
+    the button switches to. -#}
+<button type="button" class="theme-toggle" data-theme-toggle>
+    <span class="theme-toggle-to-dark">{{ "Dark" | t(lang) }}<span class="visually-hidden"> ({{ "theme" | t(lang) }})</span></span>
+    <span class="theme-toggle-to-light">{{ "Light" | t(lang) }}<span class="visually-hidden"> ({{ "theme" | t(lang) }})</span></span>
+</button>
