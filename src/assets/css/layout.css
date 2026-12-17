@@ -24,7 +24,7 @@
     --rule-color: var(--color-on-accent);
     --rule-color-soft: var(--color-rule-on-accent);
     --secondary-color: var(--color-on-accent-2);
-    background: var(--color-accent);
+    background: var(--color-accent-field);
     color: var(--color-on-accent);
 }
 
@@ -34,7 +34,7 @@
     --rule-color: var(--color-on-ink);
     --rule-color-soft: var(--color-rule-on-ink);
     --secondary-color: var(--color-on-ink-2);
-    background: var(--color-ink);
+    background: var(--color-ink-field);
     color: var(--color-on-ink);
 }
 
@@ -113,8 +113,90 @@
     border-bottom-color: var(--color-ink);
 }
 
-@media (max-width: 47.99rem) {
+/* Tools after the navigation: the theme button. Shown only when its script runs (class "js" on <html>):
+   without JavaScript the page follows the system setting and there is nothing to press. */
+.site-tools {
+    display: none;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.js .site-tools {
+    display: flex;
+}
+
+.theme-toggle {
+    margin: 0;
+    padding: var(--space-1) var(--space-2-5);
+    border: var(--rule) solid var(--color-rule);
+    border-radius: var(--radius);
+    background: none;
+    color: inherit;
+    font-family: var(--font-display);
+    font-size: var(--size-small);
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+}
+
+/* The button names the theme it switches to: "Dark" on the light theme, "Light" on the dark one */
+.theme-toggle-to-light {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-toggle-to-dark {
+        display: none;
+    }
+
+    :root:not([data-theme="light"]) .theme-toggle-to-light {
+        display: inline;
+    }
+}
+
+:root[data-theme="dark"] .theme-toggle-to-dark {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle-to-light {
+    display: inline;
+}
+
+@media (min-width: 48rem) {
     .site-nav {
+        margin-left: auto;
+    }
+}
+
+/* Narrow screens: the tools need the room of the name, which stays for screen readers only (the same
+   declarations as .visually-hidden); "FRS" remains */
+@media (max-width: 29.99rem) {
+    .brand-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+@media (max-width: 47.99rem) {
+    /* the tools stay on the first row, next to the brand; the navigation takes the second */
+    .site-tools {
+        order: 1;
+    }
+
+    .site-nav {
+        order: 2;
         flex-basis: 100%;
         padding-top: var(--space-3);
         border-top: var(--rule) solid var(--color-rule-soft);
