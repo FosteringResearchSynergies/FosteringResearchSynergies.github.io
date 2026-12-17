@@ -1,0 +1,197 @@
+% FRS 2026 Parma: event flyer (A4).
+% Visual style taken from fosteringresearchsynergies.github.io ("Swiss editorial"):
+% white paper, near-black ink, one electric blue accent, Inter Tight for titles and Inter for text.
+% Build with XeLaTeX (e.g. tectonic flyer.tex). Fonts in ./fonts (SIL OFL 1.1), logo in ./logos.
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{graphicx}
+\usepackage{qrcode}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={FRS 2026 Parma},pdfauthor={Fostering Research Synergies}}
+
+% Colour tokens of the website
+\definecolor{accent}{HTML}{1F3BFF}
+\definecolor{onaccent2}{HTML}{D9DEFF}
+\definecolor{ruleonaccent}{HTML}{8493FF} % white at 45 % on the blue field
+\definecolor{ink}{HTML}{0A0A0B}
+\definecolor{ink2}{HTML}{55555C}
+\definecolor{rulesoft}{HTML}{DCDCE0}
+\definecolor{onink2}{HTML}{A3A3AB}
+
+% Type families
+\setmainfont{inter-400-normal.ttf}[Path=fonts/, BoldFont=inter-600-normal.ttf,
+  ItalicFont=inter-400-italic.ttf]
+\newfontfamily\textmed{inter-500-normal.ttf}[Path=fonts/]
+\newfontfamily\dispmed{inter-tight-500-normal.ttf}[Path=fonts/]
+\newfontfamily\dispsemi{inter-tight-600-normal.ttf}[Path=fonts/]
+\newfontfamily\dispbold{inter-tight-700-normal.ttf}[Path=fonts/, LetterSpace=-2]
+\newfontfamily\labelfont{inter-tight-600-normal.ttf}[Path=fonts/, LetterSpace=8]
+\newfontfamily\timefont{inter-tight-600-normal.ttf}[Path=fonts/, Numbers=Monospaced]
+
+\newcommand\siteurl{https://fosteringresearchsynergies.github.io/editions/2026-parma/}
+
+% Small upper-case label, as in the website's dt and column heads
+\newcommand\lbl[1]{{\labelfont\fontsize{6.6}{8}\selectfont\MakeUppercase{#1}}}
+
+% Horizontal rule that adds no interline space
+\newcommand\hr[2]{\par\nointerlineskip\noindent{\color{#1}\rule{\linewidth}{#2}}\par\nointerlineskip}
+
+% Fact on the blue field: rule, label, value
+\newcommand\fact[3]{%
+  \begin{minipage}[t]{#1}
+    \hr{ruleonaccent}{0.5pt}\vspace{2.2mm}
+    {\color{onaccent2}\lbl{#2}}\par\vspace{1.4mm}
+    {\color{white}\dispmed\fontsize{12.5}{15}\selectfont\raggedright #3\par}
+  \end{minipage}}
+
+% Section head: strong ink rule, blue number, title
+\newcommand\sectionhead[2]{%
+  \hr{ink}{1.2pt}\vspace{2.6mm}
+  \noindent\makebox[12mm][l]{\color{accent}\dispsemi\fontsize{13}{15}\selectfont #1}%
+  {\color{ink}\dispsemi\fontsize{13}{15}\selectfont #2}\par}
+
+% Day header in the program
+\newcommand\dayhead[4]{%
+  {\color{ink}\dispsemi\fontsize{17}{19}\selectfont #1}\par\vspace{1.3mm}
+  {\color{ink}\textmed\fontsize{8.6}{10.6}\selectfont #2}\par\vspace{0.9mm}
+  {\color{ink2}\fontsize{7.6}{9.4}\selectfont #3, #4}\par\vspace{2.2mm}}
+
+% Program slot: soft rule, start time, title and optional note
+\newcommand\slot[3]{%
+  \hr{rulesoft}{0.5pt}\vspace{1.3mm}
+  \noindent\begin{minipage}[t]{11mm}\color{accent}\timefont\fontsize{8.2}{10.4}\selectfont #1\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-11mm\relax}\raggedright
+    {\color{ink}\textmed\fontsize{8.6}{10.4}\selectfont #2\par}%
+    \if\relax\detokenize{#3}\relax\else
+      \vspace{0.5mm}{\color{ink2}\fontsize{7.6}{9.4}\selectfont #3\par}\fi
+  \end{minipage}\par\vspace{1.4mm}}
+% Break: same row, muted
+\newcommand\brk[2]{%
+  \hr{rulesoft}{0.5pt}\vspace{1.3mm}
+  \noindent\begin{minipage}[t]{11mm}\color{ink2}\timefont\fontsize{8.2}{10.4}\selectfont #1\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-11mm\relax}\raggedright
+    {\color{ink2}\fontsize{8.6}{10.4}\selectfont #2\par}\end{minipage}\par\vspace{1.4mm}}
+
+% Practical info block
+\newcommand\info[3]{%
+  \begin{minipage}[t]{#1}
+    \hr{ink}{0.5pt}\vspace{2.2mm}
+    {\color{ink2}\lbl{#2}}\par\vspace{1.6mm}
+    {\color{ink}\fontsize{7.9}{10.2}\selectfont\raggedright #3\par}
+  \end{minipage}}
+
+\setlength{\parindent}{0pt}
+\frenchspacing
+\pagestyle{empty}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay,every node/.style={inner sep=0pt,outer sep=0pt,align=left}]
+  \coordinate (tl) at (current page.north west);
+  \def\mx{14mm}      % side margin
+  \def\tw{182mm}     % text width
+  \def\bandtop{86mm}  % top of the blue band
+  \def\bandbot{123mm} % bottom of the blue band
+
+  % ---------------------------------------------------------------- header
+  \node[anchor=base west,text=ink] at ($(tl)+(\mx,-13mm)$)
+    {\dispbold\fontsize{15}{15}\selectfont FRS};
+  \node[anchor=base east,text=ink] at ($(tl)+(\mx+\tw,-13mm)$)
+    {\dispmed\fontsize{10}{12}\selectfont\href{\siteurl}{fosteringresearchsynergies.github.io}};
+  \draw[rulesoft,line width=0.5pt] ($(tl)+(\mx,-18mm)$) -- ++(\tw,0);
+
+  % ---------------------------------------------------------------- hero, as on the home page
+  \foreach \y/\initial/\rest in {-40.5/F/ostering, -58.3/R/esearch, -76.1/S/ynergies}
+    \node[anchor=base west,text=ink] at ($(tl)+(\mx-0.8mm,\y mm)$)
+      {\dispbold\fontsize{56}{56}\selectfont{\color{accent}\initial}\rest};
+  \node[anchor=base west] at ($(tl)+(\mx+112mm,-76.1mm)$) {%
+    \begin{minipage}[b]{70mm}\color{ink}\dispmed\fontsize{11.5}{14.6}\selectfont\raggedright
+      An informal association of PhD students and postdoctoral researchers fostering
+      collaboration and knowledge exchange through workshops and conferences.\par
+    \end{minipage}};
+
+  % ---------------------------------------------------------------- blue band: this edition
+  \fill[accent] ($(tl)+(0,-\bandtop)$) rectangle ($(tl)+(210mm,-\bandbot)$);
+  \node[anchor=base west,text=white] at ($(tl)+(\mx,-\bandtop-11mm)$)
+    {\dispsemi\fontsize{21}{24}\selectfont FRS 2026\hspace{2.2mm}{\color{onaccent2}·}\hspace{2.2mm}Parma};
+  \node[anchor=north west] at ($(tl)+(\mx,-\bandtop-16mm)$) {%
+    \fact{50mm}{Dates}{16 to 18 December 2026}\hspace{5mm}%
+    \fact{40mm}{Host}{University of Parma}\hspace{5mm}%
+    \fact{82mm}{Venue}{University of Parma and Il Pedale Veloce\\[0.6mm]
+      {\color{onaccent2}\fontsize{8.4}{10}\selectfont Economics campus, Via J.\,F. Kennedy 6, Parma}}};
+
+  % ---------------------------------------------------------------- lede
+  \node[anchor=north west,text width=150mm,text=ink] at ($(tl)+(\mx,-131mm)$) {%
+    \dispmed\fontsize{12.6}{16}\selectfont\raggedright
+    This edition is hosted by the University of Parma with Il Pedale Veloce,\newline
+    ARCI circle of Parma. Three days to meet, share our research and lay the
+    foundations of a more structured FRS entity, horizontal and cooperative.\par};
+
+  % ---------------------------------------------------------------- program
+  \node[anchor=north west,text width=\tw] at ($(tl)+(\mx,-149mm)$)
+    {\sectionhead{01}{Program}};
+
+  \node[anchor=north west] at ($(tl)+(\mx,-161mm)$) {%
+    \begin{minipage}[t]{56mm}
+      \dayhead{Wed 16 Dec}{Welcome and introductions}{Room D}{14:00 to 18:00}
+      \slot{14:00}{Opening}{What is Fostering?}
+      \slot{14:30}{Round of introductions}{Two minutes each: who you are and what you work on}
+      \brk{16:00}{Coffee break}
+      \slot{16:30}{Complexity quiz}{}
+    \end{minipage}\hspace{7mm}%
+    \begin{minipage}[t]{56mm}
+      \dayhead{Thu 17 Dec}{Keynote, talks and panel}{Room K10}{10:00 to 17:00}
+      \slot{10:00}{Keynote}{Christian Keup}
+      \brk{10:45}{Coffee break}
+      \slot{11:15}{Talk session I}{Fessina, Maggioni}
+      \brk{12:30}{Lunch}
+      \slot{14:00}{Talk session II}{Bellina, Bova, Mario}
+      \slot{15:00}{Panel discussion}{How do you use AI for research?}
+      \brk{16:30}{Coffee break}
+    \end{minipage}\hspace{7mm}%
+    \begin{minipage}[t]{56mm}
+      \dayhead{Fri 18 Dec}{FRS founding assembly}{Room K10}{10:30 to 16:00}
+      \brk{10:30}{Welcome coffee}
+      \slot{11:00}{Panel discussion}{Fostering association and manifesto}
+      \brk{12:30}{Lunch}
+      \slot{14:00}{Social tour and farewell}{}
+      \hr{rulesoft}{0.5pt}\vspace{6mm}
+      {\color{ink2}\fontsize{7.4}{9.4}\selectfont\itshape\raggedright
+        The program is still taking shape: we are collecting proposals from
+        participants for the open slots. Check the website for updates!\par}
+    \end{minipage}};
+
+  % ---------------------------------------------------------------- practical info
+  \node[anchor=north west,text width=\tw] at ($(tl)+(\mx,-239mm)$)
+    {\sectionhead{02}{Practical info}};
+
+  \node[anchor=north west] at ($(tl)+(\mx,-251.5mm)$) {%
+    \info{48mm}{Venue}{Economics campus, University of Parma, Via J.\,F. Kennedy 6.
+      Room D on Wednesday, Room K10 on Thursday and Friday.}\hspace{5mm}%
+    \info{48mm}{Participation}{Aimed at PhD students and early postdocs in complex systems.
+      Spots are limited and confirmed on a first come, first served basis.}\hspace{5mm}%
+    \info{48mm}{Meals}{Lunches and coffee breaks at Il Pedale Veloce, about 80\,€ in total,
+      paid on site meal by meal, with a receipt for mission claims.}\hspace{5mm}%
+    \begin{minipage}[t]{23mm}
+      \hr{ink}{0.5pt}\vspace{2.2mm}
+      {\color{ink2}\lbl{Website}}\par\vspace{1.6mm}
+      \href{\siteurl}{\color{ink}\qrcode[height=17mm]{\siteurl}}
+    \end{minipage}};
+
+  % ---------------------------------------------------------------- institutions and footer
+  \node[anchor=west] at ($(tl)+(\mx,-281mm)$)
+    {\includegraphics[height=8.5mm]{logos/unipr.pdf}};
+  \node[anchor=west] at ($(tl)+(\mx+53mm,-281mm)$) {%
+    \begin{minipage}{126mm}\color{ink2}\fontsize{6.8}{8.6}\selectfont\raggedright
+    In collaboration with Il Pedale Veloce, ARCI circle of Parma. Rooms kindly provided by
+    the Department of Economics and Management and by the PhD programme in Advanced Research
+    in Economics and Management of the University of Parma.\par\end{minipage}};
+
+  \fill[ink] ($(tl)+(0,-288mm)$) rectangle ++(210mm,-9mm);
+  \node[anchor=base east,text=onink2] at ($(tl)+(\mx+\tw,-293.6mm)$)
+    {\dispmed\fontsize{8}{10}\selectfont Scan the code or visit \color{white}\href{\siteurl}{fosteringresearchsynergies.github.io}};
+\end{tikzpicture}
+\end{document}
