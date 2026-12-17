@@ -4,11 +4,13 @@
     loaded after main.css); redirect_to (optional, the layout "redirect": the new address of a page that
     moved); noindex (optional: a page kept out of search engines, such as the 404). The home also carries
     the Google Search Console verification tag (site.google_site_verification). The icons are in
-    src/assets/icons/, with /favicon.ico for the browsers that ask for it at the root. The font of the titles is preloaded: the home title is set in it and is the largest element
+    src/assets/icons/, with /favicon.ico for the browsers that ask for it at the root. The theme script (assets/js/theme.js) is loaded
+    here, not deferred: it applies a saved theme before the page is painted. The font of the titles is preloaded: the home title is set in it and is the largest element
     of the page. -#}
 {%- set canonicalUrl = (redirect_to or page.url) | canonical(site.url) %}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <title>{{ title }}</title>
 {%- if redirect_to %}
 <meta http-equiv="refresh" content="0; url={{ redirect_to }}">
@@ -47,6 +49,7 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/main.css">
+<script src="/assets/js/theme.js"></script>
 {%- for href in stylesheets %}
 <link rel="stylesheet" href="{{ href }}">
 {%- endfor %}

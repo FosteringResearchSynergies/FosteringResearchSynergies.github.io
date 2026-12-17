@@ -8,6 +8,13 @@
      paper on ink 19.8:1 · on-ink-2 on ink 7.9:1 (never accent on ink: 2.9:1)
    rule-soft and the translucent rules are decorative separators, never the only boundary of a control.
 
+   Dark theme (the same roles on near-black paper): it follows the system setting, and the button in the
+   header (include theme-toggle.njk, script assets/js/theme.js) sets data-theme="dark" or "light" on <html>
+   to override it. Its values are written twice below, once for each way of getting there. The blue field
+   keeps its blue and its white text; the accent used for text and marks on paper becomes a lighter blue.
+     ink on paper 18.2:1 · ink-2 on paper 7.9:1 · accent on paper 7.2:1
+     on-accent (white) on accent-field 6.7:1 · on-ink-2 on ink-field 7.1:1
+
    Breakpoints (media queries cannot read custom properties): 48rem (768px, two columns) and 64rem
    (1024px, the 12-column grid). */
 
@@ -18,13 +25,17 @@
     --color-ink-2: #55555C;           /* secondary text on paper */
     --color-rule: #0A0A0B;            /* filets: section heads, list rows */
     --color-rule-soft: #DCDCE0;       /* light separators */
-    --color-accent: #1F3BFF;          /* electric blue: the only accent */
+    --color-accent: #1F3BFF;          /* electric blue: the only accent (text, marks, focus) */
+    --color-accent-field: #1F3BFF;    /* the blue field (surface-accent) */
+    --color-ink-field: #0A0A0B;       /* the black field (surface-ink: the footer) */
     --color-on-accent: #FFFFFF;       /* text on the blue field */
     --color-on-accent-2: #D9DEFF;     /* labels on the blue field */
     --color-on-ink: #FFFFFF;          /* text on the black footer */
     --color-on-ink-2: #A3A3AB;        /* secondary text on the black footer */
     --color-rule-on-accent: rgb(255 255 255 / 0.45);
     --color-rule-on-ink: rgb(255 255 255 / 0.3);
+    --color-logo-plate: transparent;  /* behind the institution logos: white in the dark theme */
+    color-scheme: light;
 
     /* Type families */
     --font-display: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -63,6 +74,7 @@
     --space-10: 2.5rem;
     --space-12: 3rem;
     --logo-height: 2.75rem;           /* institution logos (logo-strip) */
+    --logo-plate-pad: 0;              /* padding of the white plate behind them in the dark theme */
     --space-fluid-s: clamp(1rem, 2.4vw, 2.25rem);              /* navigation items */
     --space-fluid-m: clamp(2.5rem, 1rem + 5vw, 4rem);          /* between blocks of a section */
     --space-fluid-l: clamp(2rem, 1rem + 4vw, 4.5rem);          /* under a section head */
@@ -89,4 +101,34 @@
     --focus-width: 3px;
     --focus-offset: 4px;
     --focus-color: var(--color-accent);
+}
+
+/* Dark theme: the system setting, unless the button chose the light theme */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --color-paper: #0A0A0B;
+        --color-ink: #F5F5F6;
+        --color-ink-2: #A3A3AB;
+        --color-rule: #F5F5F6;
+        --color-rule-soft: #2C2C31;
+        --color-accent: #8493FF;
+        --color-ink-field: #17171A;
+        --color-logo-plate: #FFFFFF;
+        --logo-plate-pad: var(--space-4);
+        color-scheme: dark;
+    }
+}
+
+/* Dark theme: chosen with the button */
+:root[data-theme="dark"] {
+    --color-paper: #0A0A0B;
+    --color-ink: #F5F5F6;
+    --color-ink-2: #A3A3AB;
+    --color-rule: #F5F5F6;
+    --color-rule-soft: #2C2C31;
+    --color-accent: #8493FF;
+    --color-ink-field: #17171A;
+    --color-logo-plate: #FFFFFF;
+    --logo-plate-pad: var(--space-4);
+    color-scheme: dark;
 }
