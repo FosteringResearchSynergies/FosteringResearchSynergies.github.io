@@ -113,16 +113,36 @@
     border-bottom-color: var(--color-ink);
 }
 
-/* Tools after the navigation: the theme button. Shown only when its script runs (class "js" on <html>):
-   without JavaScript the page follows the system setting and there is nothing to press. */
+/* Tools after the navigation: the link to the other language and the theme button. The button is shown
+   only when its script runs (class "js" on <html>): without JavaScript the page follows the system
+   setting and there is nothing to press. */
 .site-tools {
-    display: none;
+    display: flex;
     align-items: center;
     gap: var(--space-4);
 }
 
-.js .site-tools {
-    display: flex;
+.language-link {
+    padding-block: var(--space-1);
+    border-bottom: var(--rule-strong) solid transparent;
+    font-family: var(--font-display);
+    font-size: var(--size-small);
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+.language-link:hover {
+    color: var(--color-ink);
+    border-bottom-color: var(--color-accent);
+}
+
+.theme-toggle {
+    display: none;
+}
+
+.js .theme-toggle {
+    display: inline-block;
 }
 
 .theme-toggle {
@@ -189,6 +209,13 @@
     }
 }
 
+/* The narrowest phones (320px): smaller navigation, so that the Italian labels too stay on one line */
+@media (max-width: 22.49rem) {
+    .site-nav a {
+        font-size: var(--size-ui-narrow);
+    }
+}
+
 @media (max-width: 47.99rem) {
     /* the tools stay on the first row, next to the brand; the navigation takes the second */
     .site-tools {
@@ -202,8 +229,11 @@
         border-top: var(--rule) solid var(--color-rule-soft);
     }
 
+    /* five items on one line, spread over the width; they wrap only if a label is too long */
     .site-nav ul {
+        flex-wrap: wrap;
         justify-content: space-between;
+        gap: var(--space-1) var(--space-2-5);
     }
 }
 

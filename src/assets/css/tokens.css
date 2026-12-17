@@ -45,6 +45,7 @@
     --size-label: 0.8125rem;          /* small caps labels, column heads, dt */
     --size-small: 0.9375rem;          /* brand name, footer bar, edition tags */
     --size-ui: 1rem;                  /* navigation */
+    --size-ui-narrow: 0.875rem;       /* navigation below 360px */
     --size-brand: 1.375rem;           /* "FRS" in the header */
     --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);           /* body text */
     --step-1: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);        /* section titles */

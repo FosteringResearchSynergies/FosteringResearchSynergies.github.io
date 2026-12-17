@@ -1,11 +1,21 @@
 // Eleventy 3: sources in src/, output in _site/ (the only thing published, see docs/ROADMAP.md).
 //   npm run build               # deletes _site/, then builds it
 //   npm run dev -- --port=N     # local preview; a busy port is an error, never a silent switch
+import { readFileSync } from "node:fs";
 import { load as loadYaml } from "js-yaml";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
     "October", "November", "December"];
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+// Italian: months in lower case, as the language writes them; a day heading starts with a capital.
+const MONTHS_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre",
+    "ottobre", "novembre", "dicembre"];
+const WEEKDAYS_IT = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+const monthsOf = (lang) => (lang === "it" ? MONTHS_IT : MONTHS);
+
+// Languages of the site (src/_data/locales.yml lists them for the templates): English at the root,
+// Italian under /it/. The Italian texts are in src/_data/translations.yml.
+const TRANSLATIONS = "src/_data/translations.yml";
 
 export default function (eleventyConfig) {
     // Data files in YAML (src/_data/*.yml). An empty or comment-only file is null. Unquoted dates
@@ -19,6 +29,49 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy("src/assets");
     eleventyConfig.addPassthroughCopy("src/pictures");
     eleventyConfig.addPassthroughCopy("src/favicon.ico");
+
+    // Italian version. Every page exists once per language (pagination over src/_data/locales.yml, see
+    // src/src.11tydata.js); the templates write the English text and pass it through "t":
+    //   {{ "Next edition" | t(lang) }}      {{ edition.summary | t(lang) }}
+    // In English "t" returns the text as it is. In Italian it returns the text paired with it in
+    // src/_data/translations.yml (pairs "en" / "it", matched on the whole English text); a text with no pair
+    // stays in English. FRS_I18N_REPORT=1 npm run build lists the texts that have no pair.
+    // An optional third argument, the context, tells apart two uses of the same English text.
+    let italian = new Map();
+    const pairKey = (text, context) => (context ? `${context}\u0000${text}` : text);
+    const missing = new Set();
+    eleventyConfig.on("eleventy.before", () => {
+        const pairs = loadYaml(readFileSync(TRANSLATIONS, "utf8")) ?? [];
+        italian = new Map();
+        for (const pair of pairs) {
+            if (!pair || typeof pair.en !== "string" || typeof pair.it !== "string") {
+                throw new Error(`${TRANSLATIONS}: every entry needs the texts "en" and "it"`);
+            }
+            const key = pairKey(pair.en, pair.context);
+            if (italian.has(key)) throw new Error(`${TRANSLATIONS}: two entries for "${pair.en}"`);
+            italian.set(key, pair.it);
+        }
+        missing.clear();
+    });
+    eleventyConfig.on("eleventy.after", () => {
+        if (!process.env.FRS_I18N_REPORT) return;
+        console.log(`[i18n] texts without an Italian pair: ${missing.size}`);
+        for (const text of missing) console.log(`[i18n]   ${JSON.stringify(text)}`);
+    });
+    eleventyConfig.addFilter("t", (text, lang, context) => {
+        if (lang !== "it" || typeof text !== "string" || !text) return text;
+        const key = pairKey(text, context);
+        if (italian.has(key)) return italian.get(key);
+        missing.add(context ? `${text} (context: ${context})` : text);
+        return text;
+    });
+
+    // Address of a page of the site in a language: the path as it is in English, under /it in Italian.
+    // Only for pages, never for files of /assets/. {{ "/editions/" | localeUrl(lang) }}
+    eleventyConfig.addFilter("localeUrl", (path, lang) => (lang === "it" ? "/it" + path : path));
+    // The same page in English, from its address in any language: "/it/press/" -> "/press/".
+    // {{ page.url | baseUrl }}
+    eleventyConfig.addFilter("baseUrl", (url) => String(url).replace(/^\/it(?=\/)/, ""));
 
     // Stops the build with a message, for templates that receive invalid arguments:
     // {{ "what went wrong" | fail }}
@@ -40,16 +93,17 @@ export default function (eleventyConfig) {
     // "18–20 December 2025", "30 November – 2 December 2026", "18 December 2025" (no end or same day).
     // "YYYY-MM" while only the month is known: "November 2023", "November – December 2023".
     // Returns "" when start is null: the template shows the TBA placeholder instead. The space before
-    // the year is a no-break space, so the year never ends up alone on a line.
-    eleventyConfig.addFilter("dateRange", (start, end) => {
+    // the year is a no-break space, so the year never ends up alone on a line. Third argument: the
+    // language ("it": "16–18 dicembre 2026").
+    eleventyConfig.addFilter("dateRange", (start, end, lang) => {
         if (!start) return "";
-        return formatRange(start, end).replace(/ (\d{4})$/, "\u00a0$1");
+        return formatRange(start, end, monthsOf(lang)).replace(/ (\d{4})$/, "\u00a0$1");
     });
-    const formatRange = (start, end) => {
+    const formatRange = (start, end, months) => {
         const parse = (value) => {
             const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(String(value));
             if (!match) throw new Error(`dateRange: "${value}" is not a quoted "YYYY-MM-DD" or "YYYY-MM" date`);
-            return { y: match[1], m: MONTHS[Number(match[2]) - 1], d: match[3] ? String(Number(match[3])) : null };
+            return { y: match[1], m: months[Number(match[2]) - 1], d: match[3] ? String(Number(match[3])) : null };
         };
         const a = parse(start);
         const b = end ? parse(end) : a;
@@ -66,18 +120,20 @@ export default function (eleventyConfig) {
 
     // Day of a program, for its heading: "Thursday 18 December", from a quoted "YYYY-MM-DD" value. The
     // year is left out: the dates of the edition give it. {{ day.date | dayDate }}
-    eleventyConfig.addFilter("dayDate", (value) => {
+    // With the language: {{ day.date | dayDate("it") }} is "Giovedì 18 dicembre".
+    eleventyConfig.addFilter("dayDate", (value, lang) => {
         const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value));
         if (!match) throw new Error(`dayDate: "${value}" is not a quoted "YYYY-MM-DD" date`);
         const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
-        return `${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()} ${MONTHS[date.getUTCMonth()]}`;
+        const weekdays = lang === "it" ? WEEKDAYS_IT : WEEKDAYS;
+        return `${weekdays[date.getUTCDay()]} ${date.getUTCDate()} ${monthsOf(lang)[date.getUTCMonth()]}`;
     });
 
     // Label of an edition, the same in page titles and on the home: its name if it has one, otherwise
     // "FRS <year> · <City>" (no year while it is unknown, "TBA" for a missing city).
-    // {{ edition | editionLabel(site.short_name) }}
-    eleventyConfig.addFilter("editionLabel", (edition, shortName) =>
-        edition.name || `${shortName}${edition.year ? " " + edition.year : ""} · ${edition.city || "TBA"}`,
+    // {{ edition | editionLabel(site.short_name) }}; a third argument replaces the city (its Italian name).
+    eleventyConfig.addFilter("editionLabel", (edition, shortName, city) =>
+        edition.name || `${shortName}${edition.year ? " " + edition.year : ""} · ${city || edition.city || "TBA"}`,
     );
 
     // Public address of a page, the one search engines should list: the site URL plus the page path,

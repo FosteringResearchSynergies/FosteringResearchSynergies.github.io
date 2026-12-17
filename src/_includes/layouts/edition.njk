@@ -18,7 +18,9 @@ eleventyComputed:
     dates (milestones), with their state set by hand; the program ("Program TBA" for the next edition until it exists);
     the practical info (info), points written by the team; the final report, paragraphs written by
     the team, with a link to the full report (report_file, a PDF) when there is one; the photos, in
-    src/_data/photos/; the cover (cover), a decorative illustration across the page after the practical info; the funding band, which carries the funder's wording and logos unchanged. The next edition stands on the blue field, past ones on paper. -#}
+    src/_data/photos/; the cover (cover), a decorative illustration across the page after the practical info; the funding band, which carries the funder's wording and logos unchanged. The next edition stands on the blue field, past ones on paper.
+    One page per language: labels, dates and the texts of the team go through the filter "t"; the funder's
+    wording stays as it is, marked as English on the Italian page. -#}
 {%- from "placeholder.njk" import placeholder -%}
 {%- from "section-head.njk" import sectionHead -%}
 {%- from "program.njk" import programDays -%}
@@ -43,58 +45,58 @@ eleventyComputed:
 <header class="edition-hero{% if isNext %} surface-accent{% endif %}">
     <div class="wrap">
         <p class="edition-hero-meta">
-            <span class="label">{{ "Next edition" if isNext else "Past edition" }}</span>
+            <span class="label">{{ ("Next edition" if isNext else "Past edition") | t(lang) }}</span>
             {%- if edition.version %}
             <span class="edition-hero-version">{{ edition.version }}</span>
             {%- endif %}
         </p>
         {#- The poster of the blue band of the home (next-edition.css), on paper for a past edition #}
         <h1 class="next-band-poster edition-hero-title" id="page-title">
-            <span class="next-band-kicker">{% if edition.name %}{{ edition.name }}{% else %}{{ site.short_name }} {{ edition.year or placeholder("tba") }}{% endif %}</span>
-            <span class="next-band-city chars-{{ edition.city | fitChars }}">{{ edition.city or placeholder("tba") }}</span>
+            <span class="next-band-kicker">{% if edition.name %}{{ edition.name }}{% else %}{{ site.short_name }} {{ edition.year or placeholder("tba", null, null, lang) }}{% endif %}</span>
+            <span class="next-band-city chars-{{ edition.city | t(lang) | fitChars }}">{{ (edition.city | t(lang)) or placeholder("tba", null, null, lang) }}</span>
         </h1>
         <dl class="edition-facts">
             <div class="edition-fact">
-                <dt class="label">Dates</dt>
-                <dd>{% if edition.dates.start %}{{ edition.dates.start | dateRange(edition.dates.end) }}{% else %}{{ placeholder("tba") }}{% endif %}</dd>
+                <dt class="label">{{ "Dates" | t(lang) }}</dt>
+                <dd>{% if edition.dates.start %}{{ edition.dates.start | dateRange(edition.dates.end, lang) }}{% else %}{{ placeholder("tba", null, null, lang) }}{% endif %}</dd>
             </div>
             {%- if edition.host %}
             <div class="edition-fact">
-                <dt class="label">Host</dt>
-                <dd>{{ edition.host }}</dd>
+                <dt class="label">{{ "Host" | t(lang) }}</dt>
+                <dd>{{ edition.host | t(lang) }}</dd>
             </div>
             {%- endif %}
             {%- if edition.venue.name or edition.venue.address %}
             <div class="edition-fact is-wide">
-                <dt class="label">Venue</dt>
-                <dd>{{ edition.venue.name }}{% if edition.venue.address %} <span class="edition-fact-detail">{{ edition.venue.address }}</span>{% endif %}</dd>
+                <dt class="label">{{ "Venue" | t(lang) }}</dt>
+                <dd>{{ edition.venue.name | t(lang) }}{% if edition.venue.address %} <span class="edition-fact-detail">{{ edition.venue.address | t(lang) }}</span>{% endif %}</dd>
             </div>
             {%- elif isNext %}
             <div class="edition-fact">
-                <dt class="label">Venue</dt>
-                <dd>{{ placeholder("tba") }}</dd>
+                <dt class="label">{{ "Venue" | t(lang) }}</dt>
+                <dd>{{ placeholder("tba", null, null, lang) }}</dd>
             </div>
             {%- endif %}
             {%- if edition.participants %}
             <div class="edition-fact">
-                <dt class="label">Participants</dt>
+                <dt class="label">{{ "Participants" | t(lang) }}</dt>
                 <dd>{{ edition.participants }}</dd>
             </div>
             {%- endif %}
             {%- if isNext %}
             <div class="edition-fact">
-                <dt class="label">Call for abstracts</dt>
-                <dd>{% if edition.links.call %}<a href="{{ edition.links.call }}">Read the call</a>{% elif edition.call_status %}{{ edition.call_status }}{% else %}{{ placeholder("tba") }}{% endif %}</dd>
+                <dt class="label">{{ "Call for abstracts" | t(lang) }}</dt>
+                <dd>{% if edition.links.call %}<a href="{{ edition.links.call }}">{{ "Read the call" | t(lang) }}</a>{% elif edition.call_status %}{{ edition.call_status | t(lang) }}{% else %}{{ placeholder("tba", null, null, lang) }}{% endif %}</dd>
             </div>
             <div class="edition-fact">
-                <dt class="label">Registration</dt>
-                <dd>{% if edition.links.registration %}<a href="{{ edition.links.registration }}">{{ edition.registration_text or "Register" }}</a>{% else %}Not open yet{% endif %}</dd>
+                <dt class="label">{{ "Registration" | t(lang, "label") }}</dt>
+                <dd>{% if edition.links.registration %}<a href="{{ edition.links.registration }}">{{ (edition.registration_text or "Register") | t(lang) }}</a>{% else %}{{ "Not open yet" | t(lang) }}{% endif %}</dd>
             </div>
             {%- endif %}
             {%- if edition.flyer %}
             <div class="edition-fact">
-                <dt class="label">Flyer</dt>
-                <dd><a href="{{ edition.flyer.url }}" type="application/pdf" download>Download the flyer</a> <span class="edition-fact-detail">PDF{% if edition.flyer.size %}, {{ edition.flyer.size }}{% endif %}</span></dd>
+                <dt class="label">{{ "Flyer" | t(lang) }}</dt>
+                <dd><a href="{{ edition.flyer.url }}" type="application/pdf" download>{{ "Download the flyer" | t(lang) }}</a> <span class="edition-fact-detail">PDF{% if edition.flyer.size %}, {{ edition.flyer.size }}{% endif %}</span></dd>
             </div>
             {%- endif %}
         </dl>
@@ -104,12 +106,12 @@ eleventyComputed:
 
 <section id="about" class="section" aria-labelledby="about-title">
     <div class="wrap">
-        {{ sectionHead("About", "about-title", "0" ~ num) }}
+        {{ sectionHead("About" | t(lang), "about-title", "0" ~ num) }}
         <div class="edition-body">
             {%- if edition.summary %}
-            <p class="edition-summary">{{ edition.summary }}</p>
+            <p class="edition-summary">{{ edition.summary | t(lang) }}</p>
             {%- else %}
-            {{ placeholder("lorem", null, "edition-summary") }}
+            {{ placeholder("lorem", null, "edition-summary", lang) }}
             {%- endif %}
             {%- if edition.institutions and edition.institutions.length %}
             {%- set logoIds = edition.institutions %}
@@ -123,14 +125,14 @@ eleventyComputed:
 
 <section id="key-dates" class="section section-flush-top" aria-labelledby="key-dates-title">
     <div class="wrap">
-        {{ sectionHead("Key dates", "key-dates-title", "0" ~ num) }}
+        {{ sectionHead("Key dates" | t(lang), "key-dates-title", "0" ~ num) }}
         <div class="edition-body">
             <ol class="edition-milestones">
                 {%- for milestone in milestones %}
                 <li class="edition-milestone" data-state="{{ milestone.state }}">
-                    <span class="edition-milestone-date">{% if milestone.date %}<time datetime="{{ milestone.date }}">{{ milestone.date | dateRange }}</time>{% else %}{{ placeholder("tba") }}{% endif %}</span>
-                    <span class="edition-milestone-label">{{ milestone.label }}</span>
-                    <span class="label edition-milestone-state">{{ milestone.state | capitalize }}</span>
+                    <span class="edition-milestone-date">{% if milestone.date %}<time datetime="{{ milestone.date }}">{{ milestone.date | dateRange(null, lang) }}</time>{% else %}{{ placeholder("tba", null, null, lang) }}{% endif %}</span>
+                    <span class="edition-milestone-label">{{ milestone.label | t(lang) }}</span>
+                    <span class="label edition-milestone-state">{{ milestone.state | capitalize | t(lang) }}</span>
                 </li>
                 {%- endfor %}
             </ol>
@@ -143,12 +145,12 @@ eleventyComputed:
 
 <section id="program" class="section section-flush-top" aria-labelledby="program-title">
     <div class="wrap">
-        {{ sectionHead("Program", "program-title", "0" ~ num) }}
+        {{ sectionHead("Program" | t(lang), "program-title", "0" ~ num) }}
         <div class="edition-body">
             {%- if program %}
-            {{ programDays(program) }}
+            {{ programDays(program, lang) }}
             {%- else %}
-            <p class="edition-program-tba">{{ placeholder("tba", "Program", "tba-hollow") }}</p>
+            <p class="edition-program-tba">{{ placeholder("tba", "Program" | t(lang), "tba-hollow", lang) }}</p>
             {%- endif %}
         </div>
     </div>
@@ -159,13 +161,13 @@ eleventyComputed:
 
 <section id="practical-info" class="section section-flush-top" aria-labelledby="practical-info-title">
     <div class="wrap">
-        {{ sectionHead("Practical info", "practical-info-title", "0" ~ num) }}
+        {{ sectionHead("Practical info" | t(lang), "practical-info-title", "0" ~ num) }}
         <div class="edition-body">
             <ul class="point-list is-split">
                 {%- for point in info %}
                 <li class="point">
-                    <h3 class="point-title">{{ point.title }}</h3>
-                    <p class="point-text">{{ point.text | inlineLinks | safe }}</p>
+                    <h3 class="point-title">{{ point.title | t(lang) }}</h3>
+                    <p class="point-text">{{ point.text | t(lang) | inlineLinks | safe }}</p>
                 </li>
                 {%- endfor %}
             </ul>
@@ -183,11 +185,11 @@ eleventyComputed:
 
 <section id="report" class="section section-flush-top" aria-labelledby="report-title">
     <div class="wrap">
-        {{ sectionHead("Report", "report-title", "0" ~ num) }}
+        {{ sectionHead("Report" | t(lang), "report-title", "0" ~ num) }}
         <div class="edition-body">
             <div class="edition-report">
                 {%- for paragraph in edition.report %}
-                <p>{{ paragraph }}</p>
+                <p>{{ paragraph | t(lang) }}</p>
                 {%- endfor %}
                 {%- if edition.report_closing %}
                 <p class="edition-report-closing"{% if edition.report_closing.lang %} lang="{{ edition.report_closing.lang }}"{% endif %}>
@@ -195,7 +197,7 @@ eleventyComputed:
                 </p>
                 {%- endif %}
                 {%- if edition.report_file %}
-                <p class="edition-report-file"><a href="{{ edition.report_file.url }}" type="application/pdf">Read the full report</a> <span class="edition-report-file-meta">(PDF{% if edition.report_file.size %}, {{ edition.report_file.size }}{% endif %})</span></p>
+                <p class="edition-report-file"><a href="{{ edition.report_file.url }}" type="application/pdf">{{ "Read the full report" | t(lang) }}</a> <span class="edition-report-file-meta">(PDF{% if edition.report_file.size %}, {{ edition.report_file.size }}{% endif %})</span></p>
                 {%- endif %}
             </div>
         </div>
@@ -207,13 +209,13 @@ eleventyComputed:
 
 <section id="photos" class="section section-flush-top" aria-labelledby="photos-title">
     <div class="wrap">
-        {{ sectionHead("Photos", "photos-title", "0" ~ num) }}
+        {{ sectionHead("Photos" | t(lang), "photos-title", "0" ~ num) }}
         <div class="edition-body">
             <ul class="photo-grid">
                 {%- for photo in gallery.items %}
                 {%- set base = gallery.dir ~ photo.name %}
                 <li class="photo">
-                    <a href="{{ base }}-1920.jpg"><img src="{{ base }}-960.jpg" srcset="{{ base }}-960.jpg 960w, {{ base }}-1920.jpg 1920w" sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 50vw, 100vw" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" loading="lazy" decoding="async"></a>
+                    <a href="{{ base }}-1920.jpg"><img src="{{ base }}-960.jpg" srcset="{{ base }}-960.jpg 960w, {{ base }}-1920.jpg 1920w" sizes="(min-width: 64rem) 30vw, (min-width: 48rem) 50vw, 100vw" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt | t(lang) }}" loading="lazy" decoding="async"></a>
                 </li>
                 {%- endfor %}
             </ul>
@@ -225,7 +227,7 @@ eleventyComputed:
 {{ content | safe }}
 {%- if funding %}
 
-<section class="funding-band" aria-label="Funding">
+<section class="funding-band" aria-label="{{ "Funding" | t(lang) }}"{% if lang != "en" %} lang="en"{% endif %}>
     <div class="wrap">
         {%- if funding.text %}
         <p class="funding-band-text">{{ funding.text }}</p>

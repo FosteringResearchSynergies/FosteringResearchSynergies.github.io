@@ -3,11 +3,11 @@
     show only those institutions; without it every institution is shown. Styles: components/logo-strip.css. -#}
 {%- if site.institutions and site.institutions.length %}
 <div class="logo-strip">
-    <h3 class="label">Institutions</h3>
+    <h3 class="label">{{ "Institutions" | t(lang) }}</h3>
     <ul class="logo-strip-list">
         {%- for institution in site.institutions %}
         {%- if not logoIds or institution.id in logoIds %}
-        <li><a href="{{ institution.url }}"><img src="{{ institution.logo }}" width="{{ institution.width }}" height="{{ institution.height }}" alt="{{ institution.name }}" loading="lazy" decoding="async"></a></li>
+        <li><a href="{{ institution.url }}"><img src="{{ institution.logo }}" width="{{ institution.width }}" height="{{ institution.height }}" alt="{{ institution.name | t(lang) }}" loading="lazy" decoding="async"></a></li>
         {%- endif %}
         {%- endfor %}
     </ul>
