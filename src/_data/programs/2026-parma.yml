@@ -5,6 +5,7 @@
 # from the organizer (17 December 2026); the flyer was rebuilt to match (source:
 # docs/flyer/frs-2026-parma-flyer.tex).
 # The program is complete (organizer, 17 December 2026): the note on the open slots is gone.
+# Moderators of the two panels: from the organizer (19 December 2026).
 note: null
 days:
   - date: "2026-12-16"
@@ -106,7 +107,7 @@ days:
         theme: "How do you use AI for research?"
         speakers: []
         talks: []
-        note: null
+        note: "Moderator: Francesco Bonilauri"
       - start: "16:30"
         end: null
         type: break
@@ -134,7 +135,7 @@ days:
         theme: "Fostering association and manifesto"
         speakers: []
         talks: []
-        note: null
+        note: "Moderator: Giulio Iannelli"
       - start: "12:30"
         end: null
         type: break
