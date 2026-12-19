@@ -23,23 +23,29 @@ google_site_verification: "74Z2BQE-qwCtRU1dXSkZNL1fh5WZ4Qb1Bv63IcUyWEs"
 # their websites, CREF as the PNG of its website (no SVG published), downloaded on 5 November 2026 at the
 # organizer's request. Shown by the include institutions.njk (all of them on the home; on an edition page
 # the ones listed by id in its "institutions" key in editions.yml); width and height are the files' own.
+# logo_dark: the same logo for the dark theme, made from the official file at the organizer's request
+# (19 December 2026): transparent, with black (or the near-black ink of the logo) turned to white and every
+# other colour kept. No logo_dark: the same file in both themes.
 institutions:
   - id: "cref"
     name: "Centro Ricerche Enrico Fermi (CREF)"
     url: "https://www.cref.it/"
     logo: "/assets/images/logos/cref.png"
+    logo_dark: "/assets/images/logos/cref-dark.png"
     width: 366
     height: 84
   - id: "imt-lucca"
     name: "IMT School for Advanced Studies Lucca"
     url: "https://www.imtlucca.it/"
     logo: "/assets/images/logos/imt-lucca.svg"
+    logo_dark: "/assets/images/logos/imt-lucca-dark.svg"
     width: 164
     height: 80
   - id: "csh"
     name: "Complexity Science Hub (CSH)"
     url: "https://csh.ac.at/"
     logo: "/assets/images/logos/csh.svg"
+    logo_dark: "/assets/images/logos/csh-dark.svg"
     width: 300
     height: 83
   # Added at the organizer's request (11 November 2026): the University of Parma, host of FRS 2026, with the
@@ -49,6 +55,7 @@ institutions:
     name: "University of Parma"
     url: "https://www.unipr.it/"
     logo: "/assets/images/logos/unipr.svg"
+    logo_dark: "/assets/images/logos/unipr-dark.svg"
     width: 380
     height: 121
   - id: "lipari-school"

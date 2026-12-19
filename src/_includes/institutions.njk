@@ -1,5 +1,6 @@
 {#- Logos of the organizers' institutions, from site.institutions (src/_data/site.yml). Each logo links to
-    the institution's website; the alt text is its name. Set logoIds (a list of ids) before the include to
+    the institution's website; the alt text is its name. With a logo_dark, both files are in the HTML and
+    the CSS shows the one of the current theme. Set logoIds (a list of ids) before the include to
     show only those institutions; without it every institution is shown. Styles: components/logo-strip.css. -#}
 {%- if site.institutions and site.institutions.length %}
 <div class="logo-strip">
@@ -7,7 +8,12 @@
     <ul class="logo-strip-list">
         {%- for institution in site.institutions %}
         {%- if not logoIds or institution.id in logoIds %}
-        <li><a href="{{ institution.url }}"><img src="{{ institution.logo }}" width="{{ institution.width }}" height="{{ institution.height }}" alt="{{ institution.name | t(lang) }}" loading="lazy" decoding="async"></a></li>
+        <li><a href="{{ institution.url }}">
+            <img{% if institution.logo_dark %} class="logo-strip-light"{% endif %} src="{{ institution.logo }}" width="{{ institution.width }}" height="{{ institution.height }}" alt="{{ institution.name | t(lang) }}" loading="lazy" decoding="async">
+            {%- if institution.logo_dark %}
+            <img class="logo-strip-dark" src="{{ institution.logo_dark }}" width="{{ institution.width }}" height="{{ institution.height }}" alt="{{ institution.name | t(lang) }}" loading="lazy" decoding="async">
+            {%- endif %}
+        </a></li>
         {%- endif %}
         {%- endfor %}
     </ul>
