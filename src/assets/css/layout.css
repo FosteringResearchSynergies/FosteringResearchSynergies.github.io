@@ -114,8 +114,8 @@
 }
 
 /* Tools after the navigation: the link to the other language and the theme button. The button is shown
-   only when its script runs (class "js" on <html>): without JavaScript the page follows the system
-   setting and there is nothing to press. */
+   only when its script runs (class "js" on <html>): without JavaScript the page stays in the light
+   theme and there is nothing to press. */
 .site-tools {
     display: flex;
     align-items: center;
@@ -167,16 +167,6 @@
 /* The button names the theme it switches to: "Dark" on the light theme, "Light" on the dark one */
 .theme-toggle-to-light {
     display: none;
-}
-
-@media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .theme-toggle-to-dark {
-        display: none;
-    }
-
-    :root:not([data-theme="light"]) .theme-toggle-to-light {
-        display: inline;
-    }
 }
 
 :root[data-theme="dark"] .theme-toggle-to-dark {

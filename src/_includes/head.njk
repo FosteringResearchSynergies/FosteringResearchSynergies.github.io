@@ -10,7 +10,7 @@
 {%- set canonicalUrl = (redirect_to or page.url) | canonical(site.url) %}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>{{ title }}</title>
 {%- if redirect_to %}
 <meta http-equiv="refresh" content="0; url={{ redirect_to }}">

@@ -1,6 +1,7 @@
 /* Logos of the organizers' institutions (include institutions.njk): a label over one row of logos on a
    filet, all at the same height; the row wraps on narrow screens. Logos are shown as published by the
-   institutions, on paper, never recoloured: in the dark theme the row sits on a white plate. */
+   institutions, on transparent ground. In the dark theme a logo with a dark version (logo_dark in
+   site.yml: black turned to white) shows that one; the hidden image is not loaded (loading="lazy"). */
 
 .logo-strip {
     display: grid;
@@ -16,8 +17,6 @@
     align-items: center;
     gap: var(--space-8) var(--space-12);
     justify-self: start;
-    padding: var(--logo-plate-pad);
-    background: var(--color-logo-plate);
 }
 
 .logo-strip-list a {
@@ -29,4 +28,16 @@
     width: auto;
     height: var(--logo-height);
     max-width: 100%;
+}
+
+.logo-strip-list .logo-strip-dark {
+    display: none;
+}
+
+:root[data-theme="dark"] .logo-strip-list .logo-strip-light {
+    display: none;
+}
+
+:root[data-theme="dark"] .logo-strip-list .logo-strip-dark {
+    display: block;
 }
